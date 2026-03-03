@@ -1,20 +1,18 @@
-body {
-    background-color: skyblue;
-}
-
 :root {
-    --color-primary: "#fffbf0";
-    --color-secondary: "#f9941f";
-    --color-accent: "#25b15ffa";
+    --primary: "#fffbf0";
+    --secondary: "#f9941f";
+    --accent: "#25b15ffa"
 }
 
 @font-face {
    font-family: Camera Plain Variable;
-   src: url(/fonts/CameraPlainVariable-c48bd243.woff2) format("woff2");
+   src: url(/assets/fonts/CameraPlainVariable.woff2) format("woff2");
    font-weight: 100 900;
    font-style: normal;
 }
 
 body {
-    background-color: var(--color-primary);
+    background-color: var(--primary);
+
+    font-family: "Camera Plain Variable";
 }
