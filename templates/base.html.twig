@@ -15,14 +15,23 @@
     </head>
     <body>
         <header class="main-header">
-            <div class="main-logo">
-                <div class="main-logo-icon">{{ ux_icon('material-symbols:shopping-cart') }}</div>
-                <span class="main-logo-text">CoursesMalin</span>
-            </div>
+            <a href="/" id="logo-link">
+                <div class="main-logo">
+                    <div class="main-logo-icon">{{ ux_icon('material-symbols:shopping-cart') }}</div>
+                    <span class="main-logo-text">CoursesMalin</span>
+                </div>
+            </a>
 
             <nav class="main-nav">
-                <a href="/login" class="main-link">Connexion</a>
-                <a href="/register" class="main-btn main-btn-primary">S'inscrire --></a> {#mettre une icon a la place de la fleche#}
+                {% if app.user %}
+                    <span>{{ app.user.getUserIdentifier() }}</span>
+                    <a href="logout" class="main-link-accent">Se déconnecter</a>
+                {% else %}
+                    <a href="/login" class="main-link">Connexion</a>
+                    <a href="/register" class="main-btn main-btn-primary">
+                        S'inscrire
+                    </a>
+                {% endif %}
             </nav>
         </header>
         {% block body %}{% endblock %}

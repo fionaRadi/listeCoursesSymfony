@@ -47,8 +47,10 @@ body {
 }
 
 .main-logo-text {
-    font-weight: 700;
+    font-weight: bold;
     font-size: 20px;
+    color: black;
+    text-decoration: none;
 }
 
 .main-nav {
@@ -59,8 +61,14 @@ body {
 
 .main-link {
     text-decoration: none;
-    color: #334155;
-    font-weight: 500;
+    color: black;
+    font-weight: bold;
+}
+
+.main-link-accent {
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: bold;
 }
 
 /* Buttons */ 
@@ -72,14 +80,14 @@ body {
     border: none;
     cursor: pointer;
     text-decoration: none;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 6px;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
 }
 
 .main-btn-primary {
-    background: var(--accent);
+    background-color: var(--accent);
     color: #fff;
     box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
 }
@@ -97,4 +105,8 @@ body {
 
 .main-btn-ghost:hover {
     background: #f9fafb;
+}
+
+#logo-link {
+    text-decoration: none;
 }
