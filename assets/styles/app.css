@@ -1,7 +1,8 @@
 :root {
-    --primary: "#fffbf0";
-    --secondary: "#f9941f";
-    --accent: "#25b15ffa"
+    --primary: #fffbf0;
+    --secondary: #f9941f;
+    --accent: #16a34a;
+    --dark-accent: #15803d;
 }
 
 @font-face {
