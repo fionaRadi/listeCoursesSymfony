@@ -16,6 +16,16 @@ class ShoppingListRepository extends ServiceEntityRepository
         parent::__construct($registry, ShoppingList::class);
     }
 
+    public function findByUser($user)
+    {
+        return $this->createQueryBuilder('sl')
+            ->join('sl.users', 'u')
+            ->where('u = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return ShoppingList[] Returns an array of ShoppingList objects
     //     */

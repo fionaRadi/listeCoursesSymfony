@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes listes de courses{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Mes listes de courses</h1>
+        <p>Gérez vos achats quotidiens, hebdomadaires et mensuels en toute simplicité</p>
+
+        <section id="stats">
+            <div id="listesAc"></div>
+
+        </section>
+
+        {# ===== Bouton ajouter liste ===== #}
+        <form method="post" action="">
+            <input type="text" name="name" placeholder="Nom de la liste" required>
+            <button type="submit">+ Créer une nouvelle liste</button>
+        </form>
+
+        <hr>
+
+        {# ===== Affichage des listes ===== #}
+        {% if lists is not empty %}
+            {% for list in lists %}
+                <div style="border:1px solid #ccc; padding:15px; margin-bottom:15px;">
+
+                    <h2>{{ list.name }}</h2>
+
+                    <h4>3 premiers articles :</h4>
+                    <ul>
+                        {% for item in list.items|slice(0,3) %}
+                            <li>
+                                {{ item.name }}
+                                - {{ item.price }} €
+                            </li>
+                        {% else %}
+                            <li>Aucun article</li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="#">Voir détail</a>
+
+                    <form method="post" action="#">
+                        <button type="submit">Supprimer</button>
+                    </form>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucune liste pour le moment.</p>
+        {% endif %}
+
+    </div>
+{% endblock %}
