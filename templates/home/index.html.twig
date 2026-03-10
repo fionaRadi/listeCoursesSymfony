@@ -16,8 +16,7 @@
             <div class="main-pill">Gérez vos courses intelligemment</div>
 
             <h1 class="main-title">
-                Vos courses,<br>
-                <span class="main-title-green">simplifiées</span> et<br>
+                Vos courses, <span class="main-title-green">simplifiées</span> et<br>
                 <span class="main-title-orange">maîtrisées</span>
             </h1>
 
@@ -27,7 +26,7 @@
             </p>
 
             <div class="main-cta-group">
-                <a href="" class="main-btn main-btn-primary">
+                <a href="/login" class="main-btn main-btn-primary">
                     Commencer gratuitement →
                 </a>
                 <a href="#features" class="main-btn main-btn-ghost">
@@ -40,14 +39,14 @@
 
     <section class="second-part">
         <div class="second-part-content">
-            <p>Économisez jusqu'à 20% sur vos courses</p>
-            <p>Budget maîtrisé semaine après semaine</p>
-            <p>Fini les oublis au supermarché</p>
-            <p>Simple comme bonjour, même pour les non-tech</p>
+            <p>{{ ux_icon('grommet-icons:validate') }} Économisez jusqu'à 20% sur vos courses</p>
+            <p>{{ ux_icon('grommet-icons:validate') }} Budget maîtrisé semaine après semaine</p>
+            <p>{{ ux_icon('grommet-icons:validate') }} Fini les oublis au supermarché</p>
+            <p>{{ ux_icon('grommet-icons:validate') }} Simple comme bonjour, même pour les non-tech</p>
         </div>
     </section>
 
-    <section class="features">
+    <section id="features" class="features">
         <div class="features-header">
             <h2>Tout ce qu'il vous faut {{ ux_icon('material-symbols:shopping-cart') }}</h2>
             <p>Des fonctionnalités pensées pour simplifier votre quotidien</p>
@@ -75,5 +74,5 @@
             </div>
         </div>
     </section>
-
+</div>
 {% endblock %}
