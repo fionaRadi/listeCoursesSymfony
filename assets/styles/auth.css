@@ -1,8 +1,50 @@
 form {
     display: flex;
     flex-direction: column;
+    gap: 2rem;
 }
 
-a, a:visited {
+main a, main a:visited {
     color: var(--accent);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+#page-infos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#page-infos * {
+    margin: 0;
+}
+
+form div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+form input {
+    flex: 1;
+    border-radius: 0.6rem;
+    height: 1.7rem;
+    border: solid 1px black;
+}
+
+form button {
+    align-self: center;
+}
+
+:checked {
+    accent-color: var(--accent);
 }
