@@ -1,7 +1,8 @@
 :root {
-    --primary: "#fffbf0";
-    --secondary: "#f9941f";
-    --accent: "#25b15ffa"
+    --primary: #fffbf0; /*blanc/jaune*/
+    --secondary: #f9941f; /*orange*/
+    --accent: #16a34a; /*vert*/
+    --dark-accent: #15803d;
 }
 
 @font-face {
@@ -15,4 +16,85 @@ body {
     background-color: var(--primary);
 
     font-family: "Camera Plain Variable";
+}
+
+/* Header */
+.main-header {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.main-logo-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.main-logo-text {
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.main-link {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Buttons */ 
+.main-btn {
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.main-btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(22, 163, 74, 0.25);
+}
+
+.main-btn-primary:hover {
+    background: var(--dark-accent);
+    transform: translateY(-1px);
+}
+
+.main-btn-ghost {
+    background: #fff;
+    color: #1f2933;
+    border: 1px solid #e5e7eb;
+}
+
+.main-btn-ghost:hover {
+    background: #f9fafb;
 }
