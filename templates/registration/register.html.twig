@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block extra_stylesheets %}
+   {# {{ encore_entry_link_tags('register') }} #}
+{% endblock %}
+
+{% block title %}Créer votre compte{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3 font-weight-normal">Créer votre compte</h1>
+    <p>Vous avez déjà un compte ? <a href="/login">Connectez-vous</a></p>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword, {
+            label: 'Password'
+        }) }}
+        {{ form_row(registrationForm.agreeTerms) }}
+
+        <button type="submit" class="btn">Register</button>
+    {{ form_end(registrationForm) }}
+{% endblock %}
