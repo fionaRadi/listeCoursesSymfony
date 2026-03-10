@@ -28,7 +28,7 @@
     align-items: center;
     padding: 6px 14px;
     border-radius: 999px;
-    background: #bbf7d0;
+    background-color: var(--pill);
     color: #166534;
     font-size: 12px;
     font-weight: 600;
@@ -67,19 +67,49 @@
 
 .second-part-content {
     background-color: white;
+    border: solid 2px var(--border);
+    padding: 60px;
+    display: flex;
+    justify-content: space-between;
 }
-
 
 /*Features part*/
 
-.features-element-list{
-    padding : 10% ;
-    border-radius: 20%;
-    border-color: black;
+.features {
+    padding: 60px;
 }
 
-.features-content{
+.features-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.features-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.features-element-list {
     background-color: white;
-    border: black;
-    border-radius: 15;
+    padding: 25px;
+    border-radius: 12px;
+    border: solid 2px var(--border);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.features-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.features-title {
+    font-weight: bold;
+    font-size: 18px;
 }
