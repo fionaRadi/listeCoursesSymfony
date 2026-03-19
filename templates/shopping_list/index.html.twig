@@ -56,7 +56,12 @@
                         {% else %}
                             <p>Aucun article</p>
                         {% endif %}
-                        <a href="" id="details-link">Voir détails</a>
+                        <div id="btns-container">
+                            <a href="" id="details-link">Voir détails</a>
+                            <form method="post" action="{{ path('app_shopping_list_delete', { id: list.id }) }}">
+                                <button type="submit" class="btn-delete" id="btn-delete">{{ ux_icon('mdi:trash') }}</button>
+                            </form>
+                        </div>
                     </div>
                 {% endfor %}
             </div>
@@ -74,7 +79,6 @@
             <h2 class="modal-title">Créer une nouvelle liste</h2>
 
             <form method="post">
-
                 <div class="form-group">
                     <label for="name">Nom de la liste</label>
                     <input type="text" id="name" name="name" placeholder="Ex: Courses de la semaine" class="form-input" required>
@@ -86,7 +90,6 @@
                     </button>
                     <button type="submit" class="btn-creer">Créer</button>
                 </div>
-
             </form>
         </div>
     </div>

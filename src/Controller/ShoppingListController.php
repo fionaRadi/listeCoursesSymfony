@@ -41,4 +41,18 @@ final class ShoppingListController extends AbstractController
             'lists' => $lists,
         ]);
     }
+
+    #[Route('/list/{id}/delete', name: 'app_shopping_list_delete', methods: ['POST'])]
+    public function delete(ShoppingList $shoppingList, EntityManagerInterface $entityManager): Response {
+        $user = $this->getUser();
+
+        if (!$shoppingList->getUsers()->contains($user)) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $entityManager->remove($shoppingList);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_mes_listes');
+    }
 }
