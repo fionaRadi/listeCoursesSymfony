@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('shoppingListDetails') }}
 {% endblock %}
@@ -10,41 +11,64 @@
 {% block title %}{{ list.name }}{% endblock %}
 
 {% block body %}
-    <main>
-        <h1>{{ list.name }}</h1>
-        {% if list.items is not empty %}
-            <h2>Articles</h2>
-            <ul>
-                {% for listItem in list.items|slice(0,3) %}
-                    <li class="list-item-row">
-                        <span class="item-name">
-                            {{ listItem.item.name }} (x{{ listItem.quantity }})
-                        </span>
-                        <span class="item-price">
-                            {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
-                        </span>
-                        <span>
-                            <input type="checkbox" {% if listItem.bought %}checked{% endif %}>
-                        </span>
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>Aucun article</p>
-        {% endif %}
+<main>
+    <h1>{{ list.name }}</h1>
 
-        <a id="openModal" class="btn">Ajouter un article</a>
-    </main>
+    {% if list.items is not empty %}
+        <h2>Articles</h2>
+        <ul>
+            {% for listItem in list.items %}
+                <li class="list-item-row">
+                    <span class="item-name">
+                        {{ listItem.item.name }} (x{{ listItem.quantity }})
+                    </span>
+                    <span class="item-price">
+                        {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
+                    </span>
+                    <span>
+                        <input type="checkbox" {% if listItem.bought %}checked{% endif %}>
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun article</p>
+    {% endif %}
 
-    {# Modal #}
-    <div id="modalAddItem" class="modal-overlay">
+    <a id="openModal" class="btn">Ajouter un article</a>
+</main>
+
+<div id="modalAddItem" class="modal-overlay">
+    <form method="POST">
         <div class="modal-card">
-            <h2 class="modal-title">Ajouter un article</h2>
+            <div class="modal-header">
+                <h2 class="modal-title">Ajouter un article</h2>
 
-            <form method="post">
-                <div class="form-group" id="items-list">
+                <div class="filters">
+                    <select id="filter-type">
+                        <option value="all">Tous les types</option>
+                        {% for type in itemTypes %}
+                            <option value="{{ type.id }}">{{ type.name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <select id="filter-shop">
+                        <option value="all">Tous les magasins</option>
+                        {% for shop in shops %}
+                            <option value="{{ shop.id }}">{{ shop.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div id="items-list">
                     {% for item in items %}
-                        <label class="item-card">
+                        <label
+                            class="item-card"
+                            data-type-id="{{ item.type ? item.type.id : '' }}"
+                            data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
+                        >
                             <input type="radio" name="item_id" value="{{ item.id }}" required>
                             <div class="item-content">
                                 {{ item.name }}
@@ -52,8 +76,10 @@
                         </label>
                     {% endfor %}
                 </div>
+            </div>
 
-                <div class="form-group">
+            <div class="modal-footer">
+                <div id="quantity-group">
                     <label for="quantity">Quantité</label>
 
                     <div class="quantity-wrapper">
@@ -66,12 +92,11 @@
                 </div>
 
                 <div class="modal-actions">
-                    <button type="button" id="btn-cancel-item">
-                        Annuler
-                    </button>
+                    <button type="button" id="btn-cancel-item">Annuler</button>
                     <button type="submit" id="btn-add-item">Ajouter</button>
                 </div>
-            </form>
+            </div>
         </div>
-    </div>
+    </form>
+</div>
 {% endblock %}

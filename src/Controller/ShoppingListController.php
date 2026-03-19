@@ -9,6 +9,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\ShoppingList;
 use App\Entity\ShoppingListItem;
 use App\Repository\ItemRepository;
+use App\Repository\ItemTypeRepository;
+use App\Repository\ShopRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -45,9 +47,12 @@ final class ShoppingListController extends AbstractController
     }
 
     #[Route('/mes-listes/{id}', name: 'app_shopping_list_details', methods: ['GET', 'POST'])]
-    public function details(ShoppingList $shoppingList, ItemRepository $itemRepository, EntityManagerInterface $entityManager, Request $request): Response {
+    public function details(ShoppingList $shoppingList, ItemRepository $itemRepository, ItemTypeRepository $typeRepository, 
+    ShopRepository $shopRepository, EntityManagerInterface $entityManager, Request $request): Response {
 
         $items = $itemRepository->findAll();
+        $itemTypes = $typeRepository->findAll();
+        $shops = $shopRepository->findAll();
 
         if ($request->isMethod('POST')) {
             $itemId = $request->request->get('item_id');
@@ -74,7 +79,9 @@ final class ShoppingListController extends AbstractController
 
         return $this->render('shopping_list/details.html.twig', [
             'list' => $shoppingList,
-            'items' => $items
+            'items' => $items,
+            'itemTypes' => $itemTypes,
+            'shops' => $shops
         ]);
     }
 

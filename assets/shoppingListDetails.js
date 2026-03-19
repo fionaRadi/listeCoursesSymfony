@@ -50,4 +50,27 @@ document.addEventListener('DOMContentLoaded', () => {
         let value = parseInt(input.value) || 1;
         input.value = value + 1;
     });
+
+    // Gestion des filtres
+    const filterType = document.getElementById('filter-type');
+    const filterShop = document.getElementById('filter-shop');
+    const items = document.querySelectorAll('#items-list .item-card');
+
+    function applyFilters() {
+        const selectedType = filterType.value;
+        const selectedShop = filterShop.value;
+
+        items.forEach(item => {
+            const typeId = item.dataset.typeId;
+            const shopIds = item.dataset.shopIds ? item.dataset.shopIds.split(',') : [];
+
+            const matchType = selectedType === 'all' || typeId === selectedType;
+            const matchShop = selectedShop === 'all' || shopIds.includes(selectedShop);
+
+            item.style.display = (matchType && matchShop) ? 'block' : 'none';
+        });
+    }
+
+    filterType.addEventListener('change', applyFilters);
+    filterShop.addEventListener('change', applyFilters);
 });
