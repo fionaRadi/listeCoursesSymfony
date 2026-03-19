@@ -27,6 +27,9 @@ class ShoppingList
     #[ORM\OneToMany(targetEntity: ShoppingListItem::class, mappedBy: 'ShoppingList', orphanRemoval: true)]
     private Collection $items;
 
+    #[ORM\Column(length: 50)]
+    private ?string $name = null;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -50,6 +53,7 @@ class ShoppingList
     {
         if (!$this->users->contains($user)) {
             $this->users->add($user);
+            $user->addShoppingList($this);
         }
 
         return $this;
@@ -57,7 +61,9 @@ class ShoppingList
 
     public function removeUser(User $user): static
     {
-        $this->users->removeElement($user);
+        if ($this->users->removeElement($user)) {
+            $user->removeShoppingList($this);
+        }
 
         return $this;
     }
@@ -88,6 +94,18 @@ class ShoppingList
                 $item->setShoppingList(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
 
         return $this;
     }

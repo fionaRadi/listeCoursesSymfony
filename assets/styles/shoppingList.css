@@ -20,24 +20,35 @@
     margin:20px 0;
 }
 
-button{
-    background:#1f9d72;
+button, #details-link {
+    background :var(--accent);
+    cursor: pointer;
     color:white;
-    padding:10px 20px;
-    border:none;
-    border-radius:6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
 }
 
-.list-card{
-    border:1px solid #ddd;
-    padding:15px;
-    margin-bottom:15px;
-    border-radius:10px;
+button:hover, #details-link:hover {
+    background :var(--dark-accent);
 }
-/* CSS à ajouter dans ton fichier de style */
+
+.list-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+#details-link {
+    align-self: flex-end;
+}
 
 .modal-overlay {
-    display: none; /* caché par défaut */
+    display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.75);
@@ -88,7 +99,7 @@ button{
 }
 
 .form-input:focus {
-    border-color: #2ecc71;
+    border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
 }
 
@@ -115,7 +126,6 @@ button{
     font-size: 1rem;
     cursor: pointer;
     color: #555;
-    transition: background 0.2s;
 }
 
 .btn-annuler:hover { background: #f5f5f5; }
@@ -125,12 +135,13 @@ button{
     padding: 0.75rem;
     border: none;
     border-radius: 8px;
-    background: #2ecc71;
+    background: var(--accent);
     color: #fff;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
-.btn-creer:hover { background: #27ae60; }
+.btn-creer:hover {
+    background: var(--dark-accent);
+}
