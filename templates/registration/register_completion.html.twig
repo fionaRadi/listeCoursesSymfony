@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block extra_stylesheets %}
+   {{ encore_entry_link_tags('register') }}
+{% endblock %}
+
+{% block title %}Créer votre compte{% endblock %}
+
+{% block body %}
+    <main>
+        <div id="page-infos">
+            <h1 class="h3 mb-3 font-weight-normal">Complétez votre inscription</h1>
+
+        {{ form_start(completionForm) }}
+            {{ form_row(completionForm.username) }}
+            
+            <button type="submit" class="main-btn main-btn-primary">S'inscrire</button>
+        {{ form_end(completionForm) }}
+    </main>
+{% endblock %}
