@@ -17,8 +17,8 @@ class ShoppingListItem
     #[ORM\Column(type: Types::INTEGER)]
     private ?int $quantity = null;
 
-    #[ORM\Column]
-    private ?bool $bought = null;
+    #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
+    private bool $bought = false;
 
     #[ORM\ManyToOne(inversedBy: 'items')]
     #[ORM\JoinColumn(nullable: false)]

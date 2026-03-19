@@ -26,6 +26,7 @@ Encore
     .addEntry('register_completion', './assets/auth.js')
     .addEntry('home', './assets/home.js')
     .addEntry('shoppingList', './assets/shoppingList.js')
+    .addEntry('shoppingListDetails', './assets/shoppingListDetails.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()

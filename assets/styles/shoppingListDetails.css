@@ -1,0 +1,184 @@
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    width: 100%;
+    max-width: 650px;
+    margin: 3rem auto;
+    padding: 2rem;
+
+    background: #fdfcf7;
+    border-radius: 10px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+h2 {
+    font-weight: 500;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 0.3rem;
+}
+
+ul {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0.6rem 0.5rem;
+
+    border-bottom: 1px dotted #bbb;
+
+    font-size: 1rem;
+}
+
+li::before {
+    content: "•";
+    margin-right: 10px;
+    color: #888;
+}
+
+li span {
+    flex: 1;
+}
+
+button, .btn {
+    background: var(--accent);
+    cursor: pointer;
+    color: white;
+
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-size: 1rem;
+    line-height: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+button:hover, .btn:hover {
+    background: var(--dark-accent);
+}
+
+#items-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.item-card {
+    display: block;
+    cursor: pointer;
+}
+
+.item-card input {
+    display: none;
+}
+
+.item-content {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.2s;
+
+    background: white;
+}
+
+.item-card:hover .item-content {
+    border-color: #999;
+}
+
+.item-card input:checked + .item-content {
+    border-color: var(--accent);
+    background: #eef5ff;
+}
+
+.quantity-wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+}
+
+.quantity-wrapper input {
+    width: 60px;
+    text-align: center;
+}
+
+.quantity-wrapper button {
+    width: 40px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: white;
+    color: #333;
+    font-size: 1.2rem;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-wrapper input,
+.quantity-wrapper button {
+    height: 40px;
+}
+
+.quantity-wrapper button:hover {
+    background: #f0f0f0;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.list-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid #eee;
+
+    font-size: 1rem;
+}
+
+.item-name {
+    font-weight: 500;
+}
+
+.item-price {
+    font-weight: 600;
+    color: var(--accent);
+}

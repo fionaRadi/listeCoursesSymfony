@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('shoppingListDetails') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('shoppingListDetails') }}
+{% endblock %}
+
+{% block title %}{{ list.name }}{% endblock %}
+
+{% block body %}
+    <main>
+        <h1>{{ list.name }}</h1>
+        {% if list.items is not empty %}
+            <h2>Articles</h2>
+            <ul>
+                {% for listItem in list.items|slice(0,3) %}
+                    <li class="list-item-row">
+                        <span class="item-name">
+                            {{ listItem.item.name }} (x{{ listItem.quantity }})
+                        </span>
+                        <span class="item-price">
+                            {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Aucun article</p>
+        {% endif %}
+
+        <a id="openModal" class="btn">Ajouter un article</a>
+    </main>
+
+    {# Modal #}
+    <div id="modalAddItem" class="modal-overlay">
+        <div class="modal-card">
+            <h2 class="modal-title">Ajouter un article</h2>
+
+            <form method="post">
+                <div class="form-group" id="items-list">
+                    {% for item in items %}
+                        <label class="item-card">
+                            <input type="radio" name="item_id" value="{{ item.id }}" required>
+                            <div class="item-content">
+                                {{ item.name }}
+                            </div>
+                        </label>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantité</label>
+
+                    <div class="quantity-wrapper">
+                        <button type="button" id="qty-minus">−</button>
+
+                        <input type="number" name="quantity" id="quantity" min="1" value="1" required class="form-input">
+
+                        <button type="button" id="qty-plus">+</button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-item">
+                        Annuler
+                    </button>
+                    <button type="submit" id="btn-add-item">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
