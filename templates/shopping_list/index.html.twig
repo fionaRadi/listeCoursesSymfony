@@ -50,14 +50,16 @@
                         {% if list.items is not empty %}
                             <ul>
                                 {% for item in list.items|slice(0,3) %}
-                                    <li>{{ item.name }} - {{ item.price }} €</li>
+                                    <li>{{ item.item.name }} - {{ item.item.price }} €</li>
                                 {% endfor %}
                             </ul>
                         {% else %}
                             <p>Aucun article</p>
                         {% endif %}
                         <div id="btns-container">
-                            <a href="" id="details-link">Voir détails</a>
+                            <a href="{{ path('app_shopping_list_details', { id: list.id }) }}" id="details-link">
+                                Voir détails
+                            </a>
                             <form method="post" action="{{ path('app_shopping_list_delete', { id: list.id }) }}">
                                 <button type="submit" class="btn-delete" id="btn-delete">{{ ux_icon('mdi:trash') }}</button>
                             </form>

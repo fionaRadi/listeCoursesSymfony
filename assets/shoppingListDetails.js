@@ -1,0 +1,76 @@
+import './styles/shoppingListDetails.css';
+
+document.addEventListener('DOMContentLoaded', () => {
+    const openBtn = document.getElementById('openModal');
+    const cancelBtn = document.getElementById('btn-cancel-item');
+    const modal = document.getElementById('modalAddItem');
+
+    function openModal() {
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    if (openBtn && modal) {
+        openBtn.addEventListener('click', () => {
+            openModal();
+        });
+    }
+
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', (e) => {
+                closeModal();
+            });
+        }
+    }
+
+    // Gestion des quantités
+
+    const input = document.getElementById('quantity');
+    const btnMinus = document.getElementById('qty-minus');
+    const btnPlus = document.getElementById('qty-plus');
+
+    btnMinus.addEventListener('click', () => {
+        let value = parseInt(input.value) || 1;
+        if (value > 1) {
+            input.value = value - 1;
+        }
+    });
+
+    btnPlus.addEventListener('click', () => {
+        let value = parseInt(input.value) || 1;
+        input.value = value + 1;
+    });
+
+    // Gestion des filtres
+    const filterType = document.getElementById('filter-type');
+    const filterShop = document.getElementById('filter-shop');
+    const items = document.querySelectorAll('#items-list .item-card');
+
+    function applyFilters() {
+        const selectedType = filterType.value;
+        const selectedShop = filterShop.value;
+
+        items.forEach(item => {
+            const typeId = item.dataset.typeId;
+            const shopIds = item.dataset.shopIds ? item.dataset.shopIds.split(',') : [];
+
+            const matchType = selectedType === 'all' || typeId === selectedType;
+            const matchShop = selectedShop === 'all' || shopIds.includes(selectedShop);
+
+            item.style.display = (matchType && matchShop) ? 'block' : 'none';
+        });
+    }
+
+    filterType.addEventListener('change', applyFilters);
+    filterShop.addEventListener('change', applyFilters);
+});

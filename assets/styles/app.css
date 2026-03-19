@@ -7,6 +7,7 @@
     --border: #e5e7eb;
     --dangerous: #ff3d3d;
     --dark-dangerous: #db3232;
+    --papper: #fdfcf7;
 }
 
 @font-face {
@@ -113,4 +114,12 @@ body {
 
 #logo-link {
     text-decoration: none;
+}
+
+input[type=checkbox] {
+    cursor: pointer;
+}
+
+:checked {
+    accent-color: var(--accent);
 }

@@ -44,7 +44,3 @@ form input {
 form button {
     align-self: center;
 }
-
-:checked {
-    accent-color: var(--accent);
-}
