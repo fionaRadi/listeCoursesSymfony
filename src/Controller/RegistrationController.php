@@ -66,7 +66,7 @@ class RegistrationController extends AbstractController
 
             $request->getSession()->remove('register_user_id');
 
-            return $this->redirectToRoute("home");
+            return $this->redirectToRoute("app_mes_listes");
         }
 
         return $this->render('registration/register_completion.html.twig', [
