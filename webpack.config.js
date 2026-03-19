@@ -21,8 +21,9 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/app.js')
-    .addEntry('login', './assets/login.js')
-    .addEntry('shoppingList', './assets/shoppingList.js')
+    .addEntry('login', './assets/auth.js') 
+    .addEntry('register', './assets/auth.js')
+    .addEntry('home', './assets/home.js')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()
