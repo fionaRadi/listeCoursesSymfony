@@ -50,7 +50,7 @@
                         {% if list.items is not empty %}
                             <ul>
                                 {% for item in list.items|slice(0,3) %}
-                                    <li>{{ item.name }} - {{ item.price }} €</li>
+                                    <li>{{ item.item.name }} - {{ item.item.price }} €</li>
                                 {% endfor %}
                             </ul>
                         {% else %}

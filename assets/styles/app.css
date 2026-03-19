@@ -115,6 +115,14 @@ body {
     text-decoration: none;
 }
 
+input[type=checkbox] {
+    cursor: pointer;
+}
+
+:checked {
+    accent-color: var(--accent);
+}
+
 /* Modals */
 
 .modal-overlay {

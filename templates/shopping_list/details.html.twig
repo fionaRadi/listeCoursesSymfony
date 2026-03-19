@@ -23,6 +23,9 @@
                         <span class="item-price">
                             {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
                         </span>
+                        <span>
+                            <input type="checkbox" {% if listItem.bought %}checked{% endif %}>
+                        </span>
                     </li>
                 {% endfor %}
             </ul>
