@@ -64,16 +64,26 @@
             <div class="modal-body">
                 <div id="items-list">
                     {% for item in items %}
-                        <label
-                            class="item-card"
-                            data-type-id="{{ item.type ? item.type.id : '' }}"
-                            data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
-                        >
-                            <input type="radio" name="item_id" value="{{ item.id }}" required>
-                            <div class="item-content">
-                                {{ item.name }}
-                            </div>
-                        </label>
+                        <div class="item-card">
+                            <label
+                                class="item-label"
+                                data-type-id="{{ item.type ? item.type.id : '' }}"
+                                data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
+                            >
+                                <input type="radio" name="item_id" value="{{ item.id }}" required>
+
+                                {% if item.imagePath %}
+                                    <img src="{{ asset('uploads/images/' ~ item.imagePath) }}" alt="{{ item.name }}">
+                                {% endif %}
+
+                                <div class="item-content">
+                                    <span class="item-name">{{ item.name }}</span>
+                                    <span class="item-price">
+                                        {{ item.price|number_format(2, '.', ' ') }} €
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
                     {% endfor %}
                 </div>
             </div>
