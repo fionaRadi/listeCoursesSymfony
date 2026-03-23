@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
-
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
 {% block title %}New Item{% endblock %}
 
 {% block body %}

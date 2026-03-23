@@ -23,10 +23,13 @@
                     <span class="main-logo-text">CoursesMalin</span>
                 </div>
             </a>
-
+ 
             <nav class="main-nav">
                 {% if app.user %}
                     <span>{{ app.user.getUserIdentifier() }}</span>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('crud') }}" class="main-link">CRUD</a>
+                    {% endif %}
                     <a href="logout" class="main-link-accent">Se déconnecter</a>
                 {% else %}
                     <a href="/login" class="main-link">Connexion</a>

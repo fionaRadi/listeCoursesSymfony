@@ -1,39 +1,47 @@
 {% extends 'base.html.twig' %}
 
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
+
+
 {% block title %}Item index{% endblock %}
 
 {% block body %}
-    <h1>Item index</h1>
-
+    <h1>BDD Articles</h1>
     <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Price</th>
-                <th>Image_path</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+        {% if items %}
+            <thead>
+                <tr>
+                    <th>Identifiant</th>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+        {% endif %}
+
         {% for item in items %}
+
             <tr>
                 <td>{{ item.id }}</td>
                 <td>{{ item.name }}</td>
                 <td>{{ item.price }}</td>
-                <td>{{ item.imagePath }}</td>
+                <td>{% if item.imagePath %} <img src="{{ asset('uploads/images/' ~ item.imagePath) }}" alt="{{ item.name }}" width="150">{% endif %}</td>
                 <td>
-                    <a href="{{ path('app_item_show', {'id': item.id}) }}">show</a>
-                    <a href="{{ path('app_item_edit', {'id': item.id}) }}">edit</a>
+                    <a href="{{ path('app_item_show', {'id': item.id}) }}">Consulter</a>
+                    <a href="{{ path('app_item_edit', {'id': item.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="5">Aucun article enregistré</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_item_new') }}">Create new</a>
+    <a href="{{ path('app_item_new') }}">Ajouter un nouvel article</a>
 {% endblock %}
