@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('shoppingList') }}
 {% endblock %}
@@ -7,93 +8,121 @@
     {{ encore_entry_script_tags('shoppingList') }}
 {% endblock %}
 
-{% block title %}Mes listes de courses{% endblock %}
+{% block title %}Mes listes{% endblock %}
 
 {% block body %}
-
-    <div class="container">
-
+    <main>
         <h1>Mes listes de courses</h1>
-        <p class="subtitle">
-            Gérez vos achats quotidiens, hebdomadaires et mensuels en toute simplicité
-        </p>
 
-        {# Statistiques #}
-        <section class="stats">
-            <div class="card">
-                <p>Listes actives</p>
-                <h2>{{ lists|length }}</h2>
-            </div>
-            <div class="card">
-                <p>Budget total</p>
-                <h2>0.00 €</h2>
-            </div>
-            <div class="card">
-                <p>Dépensé</p>
-                <h2>0.00 €</h2>
-            </div>
-        </section>
+        <!-- Section Statistiques -->
+        {% if stats.total_spent > 0 %}
+            <div class="stats-section">
+                <h2>Vos statistiques</h2>
 
-        {# Bouton pour ouvrir le modal #}
-        <button class="btn-open-modal" id="openModalBtn">
-            + Créer une nouvelle liste
-        </button>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total dépensé</h3>
+                        <p class="stat-number">{{ stats.total_spent|number_format(2, ',', ' ') }} €</p>
+                    </div>
 
-        <hr>
+                    <div class="stat-card">
+                        <h3>Articles achetés</h3>
+                        <p class="stat-number">{{ stats.total_items_count }}</p>
+                    </div>
 
-        {# Listes #}
-        {% if lists is not empty %}
-            <div class="lists">
-                {% for list in lists %}
-                    <div class="list-card">
-                        <h2>{{ list.name }}</h2>
-                        {% if list.items is not empty %}
-                            <ul>
-                                {% for item in list.items|slice(0,3) %}
-                                    <li>{{ item.item.name }} - {{ item.item.price }} €</li>
-                                {% endfor %}
-                            </ul>
+                    <div class="stat-card">
+                        <h3>Moyenne par article</h3>
+                        <p class="stat-number">{{ stats.average_cost_per_item|number_format(2, ',', ' ') }} €</p>
+                    </div>
+                </div>
+
+                <div class="stats-double">
+                    <div class="stat-card">
+                        <h3>Article le plus cher</h3>
+                        {% if stats.most_expensive_item %}
+                            <p class="stat-item">{{ stats.most_expensive_item.name }}</p>
+                            <p class="stat-price">{{ stats.most_expensive_item.price|number_format(2, ',', ' ') }} €</p>
                         {% else %}
-                            <p>Aucun article</p>
+                            <p>Aucun article acheté</p>
                         {% endif %}
-                        <div id="btns-container">
-                            <a href="{{ path('app_shopping_list_details', { id: list.id }) }}" id="details-link">
-                                Voir détails
-                            </a>
-                            <form method="post" action="{{ path('app_shopping_list_delete', { id: list.id }) }}">
-                                <button type="submit" class="btn-delete" id="btn-delete">{{ ux_icon('mdi:trash') }}</button>
-                            </form>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Article le moins cher</h3>
+                        {% if stats.cheapest_item %}
+                            <p class="stat-item">{{ stats.cheapest_item.name }}</p>
+                            <p class="stat-price">{{ stats.cheapest_item.price|number_format(2, ',', ' ') }} €</p>
+                        {% else %}
+                            <p>Aucun article acheté</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if stats.spending_by_type is not empty %}
+                    <div class="stat-card full-width">
+                        <h3>Répartition par type d'article</h3>
+                        <div class="type-breakdown">
+                            {% for type, amount in stats.spending_by_type %}
+                                {% set percentage = (amount / stats.total_spent * 100) %}
+                                <div class="type-item">
+                                    <div class="type-label">
+                                        <span class="type-name">{{ type }}</span>
+                                        <span class="type-amount">{{ amount|number_format(2, ',', ' ') }} €</span>
+                                        <span class="type-percentage">{{ percentage|number_format(1, ',', ' ') }}%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: {{ percentage }}%; background-color: {{ getColorForType(type) }}"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
                         </div>
                     </div>
-                {% endfor %}
+                {% endif %}
             </div>
         {% else %}
-            <div class="empty">
-                <p>Aucune liste de courses</p>
+            <div class="stats-section">
+                <p class="no-stats">Commencez à acheter des articles pour voir vos statistiques !</p>
             </div>
         {% endif %}
 
-    </div>
+        <!-- Vos listes existantes -->
+        <div class="lists-section">
+            <h2>Mes listes</h2>
 
-    {# Modal #}
-    <div id="modalCreerListe" class="modal-overlay">
-        <div class="modal-card">
-            <h2 class="modal-title">Créer une nouvelle liste</h2>
-
-            <form method="post">
-                <div class="form-group">
-                    <label for="name">Nom de la liste</label>
-                    <input type="text" id="name" name="name" placeholder="Ex: Courses de la semaine" class="form-input" required>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-annuler" onclick="document.getElementById('modalCreerListe').style.display='none'">
-                        Annuler
-                    </button>
-                    <button type="submit" class="btn-creer">Créer</button>
-                </div>
+            <form method="POST" class="create-list-form">
+                <input type="text" name="name" placeholder="Nom de la nouvelle liste" required>
+                <button type="submit" class="btn">+ Créer une liste</button>
             </form>
-        </div>
-    </div>
 
+            {% if lists is not empty %}
+                <div class="lists-grid">
+                    {% for list in lists %}
+                        <div class="list-card">
+                            <h3>{{ list.name }}</h3>
+                            <div class="list-stats">
+                                <p> {{ list.items|length }} articles</p>
+                                <p> {{ list.getTotalBudget()|number_format(2, ',', ' ') }} €</p>
+                                {% if list.getTotalBudget() > 0 %}
+                                    {% set progress = (list.getTotalSpent() / list.getTotalBudget() * 100) %}
+                                {% else %}
+                                    {% set progress = 0 %}
+                                {% endif %}                                <div class="mini-progress">
+                                    <div class="progress" style="width: {{ progress }}%"></div>
+                                </div>
+                            </div>
+                            <div class="list-actions">
+                                <a href="{{ path('app_shopping_list_details', {'id': list.id}) }}" class="btn-small">Voir</a>
+                                <form method="POST" action="{{ path('app_shopping_list_delete', {'id': list.id}) }}" style="display: inline;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ list.id) }}">
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">🗑️</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-lists">Vous n'avez pas encore de liste. Créez-en une !</p>
+            {% endif %}
+        </div>
+    </main>
 {% endblock %}

@@ -1,11 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Item{% endblock %}
+{% block title %}Nouvel article{% endblock %}
 
 {% block body %}
-    <h1>Create new Item</h1>
+    <div class="container">
+        <h1>Créer un nouvel article</h1>
 
-    {{ include('item/_form.html.twig') }}
+        {{ form_start(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.image_path) }}
+        {{ form_row(form.type) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.shops) }}
 
-    <a href="{{ path('app_item_index') }}">back to list</a>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_item_index') }}">Retour à la liste</a>
+    </div>
 {% endblock %}

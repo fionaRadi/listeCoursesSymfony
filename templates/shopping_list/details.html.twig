@@ -11,92 +11,121 @@
 {% block title %}{{ list.name }}{% endblock %}
 
 {% block body %}
-<main>
-    <h1>{{ list.name }}</h1>
+    <main>
+        <h1>{{ list.name }}</h1>
 
-    {% if list.items is not empty %}
-        <h2>Articles</h2>
-        <ul>
-            {% for listItem in list.items %}
-                <li class="list-item-row">
+        {% set total = 0 %}
+        {% set totalBought = 0 %}
+        {% for listItem in list.items %}
+            {% set total = total + (listItem.item.price * listItem.quantity) %}
+            {% if listItem.bought %}
+                {% set totalBought = totalBought + (listItem.item.price * listItem.quantity) %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="budget-stats">
+            <div class="progress-bar">
+                <div class="progress" style="width: {{ total > 0 ? (totalBought / total * 100) : 0 }}%"></div>
+            </div>
+            <h2>Total : {{ total|number_format(2, '.', ' ') }} €</h2>
+            <h3>Dépensé : {{ totalBought|number_format(2, '.', ' ') }} €</h3>
+            <h3>Reste : {{ (total - totalBought)|number_format(2, '.', ' ') }} €</h3>
+        </div>
+
+        {% if list.items is not empty %}
+            <h2>Articles</h2>
+            <ul>
+                {% for listItem in list.items %}
+                    <li class="list-item-row">
                     <span class="item-name">
                         {{ listItem.item.name }} (x{{ listItem.quantity }})
                     </span>
-                    <span class="item-price">
+                        <span class="item-price">
                         {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
                     </span>
-                    <span>
-                        <input type="checkbox" {% if listItem.bought %}checked{% endif %}>
+                        <span>
+                        <form method="POST" action="{{ path('app_shopping_list_item_toggle', {'id': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
+                            <input type="checkbox" name="bought" {% if listItem.bought %}checked{% endif %} onchange="this.form.submit()">
+                        </form>
                     </span>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>Aucun article</p>
-    {% endif %}
+                        <form method="POST" action="{{ path('app_shopping_list_item_delete', {'listId': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listItem.id) }}">
+                            <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cet article ?')">🗑️</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Aucun article</p>
+        {% endif %}
 
-    <a id="openModal" class="btn">Ajouter un article</a>
-</main>
+        <a id="openModal" class="btn">Ajouter un article</a>
+    </main>
 
-<div id="modalAddItem" class="modal-overlay">
-    <form method="POST">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h2 class="modal-title">Ajouter un article</h2>
+    <div id="modalAddItem" class="modal-overlay">
+        <form method="POST">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 class="modal-title">Ajouter un article</h2>
 
-                <div class="filters">
-                    <select id="filter-type">
-                        <option value="all">Tous les types</option>
-                        {% for type in itemTypes %}
-                            <option value="{{ type.id }}">{{ type.name }}</option>
-                        {% endfor %}
-                    </select>
+                    <div class="filters">
+                        <select id="filter-type">
+                            <option value="all">Tous les types</option>
+                            {% for type in itemTypes %}
+                                <option value="{{ type.id }}">{{ type.name }}</option>
+                            {% endfor %}
+                        </select>
 
-                    <select id="filter-shop">
-                        <option value="all">Tous les magasins</option>
-                        {% for shop in shops %}
-                            <option value="{{ shop.id }}">{{ shop.name }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-            </div>
-
-            <div class="modal-body">
-                <div id="items-list">
-                    {% for item in items %}
-                        <label
-                            class="item-card"
-                            data-type-id="{{ item.type ? item.type.id : '' }}"
-                            data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
-                        >
-                            <input type="radio" name="item_id" value="{{ item.id }}" required>
-                            <div class="item-content">
-                                {{ item.name }}
-                            </div>
-                        </label>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <div id="quantity-group">
-                    <label for="quantity">Quantité</label>
-
-                    <div class="quantity-wrapper">
-                        <button type="button" id="qty-minus">−</button>
-
-                        <input type="number" name="quantity" id="quantity" min="1" value="1" required class="form-input">
-
-                        <button type="button" id="qty-plus">+</button>
+                        <select id="filter-shop">
+                            <option value="all">Tous les magasins</option>
+                            {% for shop in shops %}
+                                <option value="{{ shop.id }}">{{ shop.name }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                 </div>
 
-                <div class="modal-actions">
-                    <button type="button" id="btn-cancel-item">Annuler</button>
-                    <button type="submit" id="btn-add-item">Ajouter</button>
+                <div class="modal-body">
+                    <div id="items-list">
+                        {% for item in items %}
+                            <label
+                                class="item-card"
+                                data-type-id="{{ item.type ? item.type.id : '' }}"
+                                data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
+                            >
+                                <input type="radio" name="item_id" value="{{ item.id }}" required>
+                                <div class="item-content">
+                                    {{ item.name }}
+                                    {% if item.price %}
+                                        <span class="item-price-badge">{{ item.price|number_format(2, '.', ' ') }} €</span>
+                                    {% endif %}
+                                </div>
+                            </label>
+                        {% else %}
+                            <p class="no-items">Aucun article disponible. <a href="{{ path('app_item_new') }}">Créez d'abord des articles</a></p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div id="quantity-group">
+                        <label for="quantity">Quantité</label>
+
+                        <div class="quantity-wrapper">
+                            <button type="button" id="qty-minus">−</button>
+
+                            <input type="number" name="quantity" id="quantity" min="1" value="1" required class="form-input">
+
+                            <button type="button" id="qty-plus">+</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="btn-cancel-item">Annuler</button>
+                        <button type="submit" id="btn-add-item">Ajouter</button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </form>
-</div>
+        </form>
+    </div>
 {% endblock %}
