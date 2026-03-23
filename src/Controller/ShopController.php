@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Shop;
-use App\Form\ShopType;
+use App\Form\Shop1Type;
 use App\Repository\ShopRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -26,7 +26,7 @@ final class ShopController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $shop = new Shop();
-        $form = $this->createForm(ShopType::class, $shop);
+        $form = $this->createForm(Shop1Type::class, $shop);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -53,7 +53,7 @@ final class ShopController extends AbstractController
     #[Route('/{id}/edit', name: 'app_shop_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Shop $shop, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(ShopType::class, $shop);
+        $form = $this->createForm(Shop1Type::class, $shop);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
