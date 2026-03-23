@@ -1,1 +1,1 @@
-import './styles/home.css';
+import './styles/crud.css';

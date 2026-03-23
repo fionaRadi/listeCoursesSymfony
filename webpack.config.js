@@ -26,6 +26,7 @@ Encore
     .addEntry('register_completion', './assets/auth.js')
     .addEntry('home', './assets/home.js')
     .addEntry('crud', './assets/crud.js')
+    .addEntry('item', './assets/crud.js')
     .addEntry('shoppingList', './assets/shoppingList.js')
     .addEntry('shoppingListDetails', './assets/shoppingListDetails.js')
 

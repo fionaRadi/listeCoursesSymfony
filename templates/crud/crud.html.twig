@@ -8,9 +8,28 @@
 
 {% block body %}
 
-
 <div class="main-page">
+    <h1>Consulter et Modifier les données disponibles</h1> 
+    <div class="features-content">
 
-    <p>caca</p>
+        <div class="features-element-list"> 
+            <span class="features-title">Articles</span>
+            <p>Consulter, ajouter, modifier et supprimer les articles disponibles</p>
+            <a href="/item" class="main-btn main-btn-primary">Consulter les articles</a> 
+        </div>
+
+        <div class="features-element-list"> 
+            <span class="features-title">Utilisateurs</span>
+            <p>Consulter, ajouter, modifier et supprimer les utilisateurs enregistré dans la base de données</p>
+            <a href="/user" class="main-btn main-btn-primary">Consulter les utilisateurs</a>
+        </div>
+
+        <div class="features-element-list"> 
+            <span class="features-title">Magasins</span>
+            <p><p>Consulter, ajouter, modifier et supprimer les magasins disponibles aux utilisateurs pour effectuer des achats</p></p>
+            <a href="/shop" class="main-btn main-btn-primary">Consulter les magasins</a>
+        </div>
+        
+    </div>
 </div>
 {% endblock %}
