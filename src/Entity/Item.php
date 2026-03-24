@@ -25,6 +25,8 @@ class Item
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image_path = null;
 
+
+
     /**
      * @var Collection<int, Shop>
      */

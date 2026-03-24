@@ -30,6 +30,8 @@ class ShoppingList
     #[ORM\Column(length: 50)]
     private ?string $name = null;
 
+
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -108,5 +110,29 @@ class ShoppingList
         $this->name = $name;
 
         return $this;
+    }
+
+    public function getTotalBudget(): float
+    {
+        $total = 0;
+        foreach ($this->items as $shoppingListItem) {
+            $item = $shoppingListItem->getItem();
+            if ($item && $item->getPrice()) {
+                $total += $item->getPrice() * $shoppingListItem->getQuantity();
+            }
+        }
+        return $total;
+    }
+
+    public function getTotalSpent(): float
+    {
+        $total = 0;
+        foreach ($this->items as $shoppingListItem) {
+            $item = $shoppingListItem->getItem();
+            if ($item && $item->getPrice() && $shoppingListItem->isBought()) {
+                $total += $item->getPrice() * $shoppingListItem->getQuantity();
+            }
+        }
+        return $total;
     }
 }

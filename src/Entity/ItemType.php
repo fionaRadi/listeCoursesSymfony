@@ -8,7 +8,8 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ItemTypeRepository::class)]
-class ItemType
+class
+ItemType
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
