@@ -136,7 +136,7 @@
                                 <a href="{{ path('app_shopping_list_details', {'id': list.id}) }}" class="btn-small">Voir</a>
                                 <form method="POST" action="{{ path('app_shopping_list_delete', {'id': list.id}) }}" style="display: inline;">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ list.id) }}">
-                                    <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">🗑️</button>
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">{{ ux_icon('mdi:trash') }}</button>
                                 </form>
                             </div>
                         </div>

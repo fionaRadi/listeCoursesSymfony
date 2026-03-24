@@ -168,10 +168,6 @@ button:hover,
     gap: 15px;
 }
 
-.item-card {
-    width: 100%;
-}
-
 .item-card input {
     display: none;
 }
