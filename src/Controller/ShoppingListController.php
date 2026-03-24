@@ -16,6 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class ShoppingListController extends AbstractController
 {
+
     #[Route('/mes-listes', name: 'app_mes_listes', methods: ['GET', 'POST'])]
     public function index(Request $request, ShoppingListRepository $shoppingListRepository, EntityManagerInterface $entityManager): Response {
         $user = $this->getUser();
@@ -41,13 +42,28 @@ final class ShoppingListController extends AbstractController
 
         $lists = $shoppingListRepository->findByUser($user);
 
+        // Calculer les totaux
+        $totalBudget = 0;
+        $totalSpent = 0;
+
+        foreach ($lists as $list) {
+            $totalBudget += $list->getTotalBudget();
+            $totalSpent += $list->getTotalSpent();
+        }
+
+        // Récupérer les statistiques
+        $stats = $shoppingListRepository->findStatsByUser($user);
+
         return $this->render('shopping_list/index.html.twig', [
             'lists' => $lists,
+            'totalBudget' => $totalBudget,
+            'totalSpent' => $totalSpent,
+            'stats' => $stats, // Ajoutez cette ligne
         ]);
     }
 
     #[Route('/mes-listes/{id}', name: 'app_shopping_list_details', methods: ['GET', 'POST'])]
-    public function details(ShoppingList $shoppingList, ItemRepository $itemRepository, ItemTypeRepository $typeRepository, 
+    public function details(ShoppingList $shoppingList, ItemRepository $itemRepository, ItemTypeRepository $typeRepository,
     ShopRepository $shopRepository, EntityManagerInterface $entityManager, Request $request): Response {
 
         $items = $itemRepository->findAll();
@@ -97,5 +113,45 @@ final class ShoppingListController extends AbstractController
         $entityManager->flush();
 
         return $this->redirectToRoute('app_mes_listes');
+    }
+
+
+    #[Route('/mes-listes/{id}/item/{itemId}/toggle', name: 'app_shopping_list_item_toggle', methods: ['POST'])]
+    public function toggleItem(ShoppingList $shoppingList, int $itemId, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+
+        if (!$shoppingList->getUsers()->contains($user)) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $shoppingListItem = $entityManager->getRepository(ShoppingListItem::class)->find($itemId);
+
+        if ($shoppingListItem && $shoppingListItem->getShoppingList() === $shoppingList) {
+            $shoppingListItem->setBought(!$shoppingListItem->isBought());
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_shopping_list_details', ['id' => $shoppingList->getId()]);
+    }
+
+    #[Route('/mes-listes/{listId}/item/{itemId}/delete', name: 'app_shopping_list_item_delete', methods: ['POST'])]
+    public function deleteItem(int $listId, int $itemId, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        $shoppingList = $entityManager->getRepository(ShoppingList::class)->find($listId);
+
+        if (!$shoppingList->getUsers()->contains($user)) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $shoppingListItem = $entityManager->getRepository(ShoppingListItem::class)->find($itemId);
+
+        if ($shoppingListItem && $shoppingListItem->getShoppingList() === $shoppingList) {
+            $entityManager->remove($shoppingListItem);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_shopping_list_details', ['id' => $listId]);
     }
 }
