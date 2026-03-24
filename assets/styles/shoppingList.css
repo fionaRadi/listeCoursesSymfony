@@ -30,19 +30,18 @@
 }
 
 .stat-card {
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--dark-accent);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 1rem;
     transition: transform 0.2s;
     border: 1px solid rgba(22, 163, 74, 0.15);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    color: white;
 }
 
 .stat-card:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(22, 163, 74, 0.3);
 }
 
 .stat-card h3 {
@@ -50,7 +49,7 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 0.4rem;
-    color: #6b7280;
+    color: white;
     font-weight: 500;
 }
 
@@ -58,20 +57,20 @@
     font-size: 1.4rem;
     font-weight: 700;
     margin: 0.3rem 0;
-    color: #1f2933;
+    color: white;
 }
 
 .stat-item {
     font-size: 0.9rem;
     font-weight: 600;
     margin: 0.3rem 0;
-    color: #1f2933;
+    color: white;
 }
 
 .stat-price {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--accent);
+    color: white;
 }
 
 .stats-double {
@@ -92,6 +91,7 @@
 
 .type-item {
     margin-bottom: 0.8rem;
+    color: white;
 }
 
 .type-label {
@@ -100,20 +100,23 @@
     margin-bottom: 0.4rem;
     font-size: 0.8rem;
     color: #4b5563;
+    color: white;
 }
 
 .type-name {
     font-weight: 500;
     color: #1f2933;
+    color: white;
 }
 
 .type-amount {
     font-weight: 500;
     color: var(--accent);
+    color: white;
 }
 
 .type-percentage {
-    color: #9ca3af;
+    color: white;
 }
 
 .progress-bar {
