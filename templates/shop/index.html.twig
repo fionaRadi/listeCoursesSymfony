@@ -1,16 +1,18 @@
 {% extends 'base.html.twig' %}
-
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
 {% block title %}Shop index{% endblock %}
 
 {% block body %}
-    <h1>Shop index</h1>
+    <h1>BDD Magasins</h1>
 
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>actions</th>
+                <th>Identifiant</th>
+                <th>Nom</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -19,17 +21,18 @@
                 <td>{{ shop.id }}</td>
                 <td>{{ shop.name }}</td>
                 <td>
-                    <a href="{{ path('app_shop_show', {'id': shop.id}) }}">show</a>
-                    <a href="{{ path('app_shop_edit', {'id': shop.id}) }}">edit</a>
+                    <a href="{{ path('app_shop_show', {'id': shop.id}) }}">Consulter</a>
+                    <a href="{{ path('app_shop_edit', {'id': shop.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">no records found</td>
+                <td colspan="3">Aucune données trouvées</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_shop_new') }}">Create new</a>
+    <a href="{{ path('app_shop_new') }}">Ajouter un nouveau magasin</a>
+    <a href="{{ path('crud') }}">Retour</a>
 {% endblock %}

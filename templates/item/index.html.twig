@@ -37,11 +37,12 @@
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">Aucun article enregistré</td>
+                <td colspan="5">Aucune données trouvées</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
     <a href="{{ path('app_item_new') }}">Ajouter un nouvel article</a>
+    <a href="{{ path('crud') }}">Retour</a>
 {% endblock %}

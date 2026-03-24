@@ -22,7 +22,7 @@ final class ShoppingListController extends AbstractController
         $user = $this->getUser();
 
         if (!$user) {
-            return $this->redirectToRoute("app_liste");
+            return $this->redirectToRoute("app_login");
         }
 
         if ($request->isMethod('POST')) {

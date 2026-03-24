@@ -15,7 +15,6 @@ class UserType extends AbstractType
     {
         $builder
             ->add('email')
-            ->add('roles')
             ->add('password')
             ->add('username')
             ->add('is_admin')
@@ -23,6 +22,7 @@ class UserType extends AbstractType
                 'class' => ShoppingList::class,
                 'choice_label' => 'id',
                 'multiple' => true,
+                'required' => false,
             ])
         ;
     }
