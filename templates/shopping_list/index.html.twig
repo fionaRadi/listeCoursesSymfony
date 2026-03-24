@@ -43,7 +43,7 @@
                             <p class="stat-item">{{ stats.most_expensive_item.name }}</p>
                             <p class="stat-price">{{ stats.most_expensive_item.price|number_format(2, ',', ' ') }} €</p>
                         {% else %}
-                            <p>Aucun article acheté</p>
+                            <p>Aucun article</p>
                         {% endif %}
                     </div>
 
@@ -53,7 +53,7 @@
                             <p class="stat-item">{{ stats.cheapest_item.name }}</p>
                             <p class="stat-price">{{ stats.cheapest_item.price|number_format(2, ',', ' ') }} €</p>
                         {% else %}
-                            <p>Aucun article acheté</p>
+                            <p>Aucun article</p>
                         {% endif %}
                     </div>
                 </div>
@@ -81,7 +81,7 @@
             </div>
         {% else %}
             <div class="stats-section">
-                <p class="no-stats">Commencez à acheter des articles pour voir vos statistiques !</p>
+                <p class="no-stats">Ajoutez des articles pour voir vos statistiques !</p>
             </div>
         {% endif %}
 
@@ -99,14 +99,36 @@
                     {% for list in lists %}
                         <div class="list-card">
                             <h3>{{ list.name }}</h3>
+
+                            {# Afficher les 2 premiers articles #}
+                            {% set itemsArray = list.items|slice(0, 2) %}
+                            {% if itemsArray is not empty %}
+                                <div class="list-preview">
+                                    {% for listItem in itemsArray %}
+                                        <div class="preview-item">
+                                            <span class="preview-name">{{ listItem.item.name }}</span>
+                                            <span class="preview-qty">x{{ listItem.quantity }}</span>
+                                        </div>
+                                    {% endfor %}
+                                    {% if list.items|length > 2 %}
+                                        <div class="preview-more">+ {{ list.items|length - 2 }} autres articles</div>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <div class="list-preview empty">
+                                    <span class="preview-empty">Aucun article</span>
+                                </div>
+                            {% endif %}
+
                             <div class="list-stats">
-                                <p> {{ list.items|length }} articles</p>
-                                <p> {{ list.getTotalBudget()|number_format(2, ',', ' ') }} €</p>
+                                <p>{{ list.items|length }} articles</p>
+                                <p>{{ list.getTotalBudget()|number_format(2, ',', ' ') }} €</p>
                                 {% if list.getTotalBudget() > 0 %}
                                     {% set progress = (list.getTotalSpent() / list.getTotalBudget() * 100) %}
                                 {% else %}
                                     {% set progress = 0 %}
-                                {% endif %}                                <div class="mini-progress">
+                                {% endif %}
+                                <div class="mini-progress">
                                     <div class="progress" style="width: {{ progress }}%"></div>
                                 </div>
                             </div>

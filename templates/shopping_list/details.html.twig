@@ -12,7 +12,12 @@
 
 {% block body %}
     <main>
-        <h1>{{ list.name }}</h1>
+        <div class="details-header">
+            <a href="{{ path('app_mes_listes') }}" class="btn-back">
+                ← Retour à mes listes
+            </a>
+            <h1>{{ list.name }}</h1>
+        </div>
 
         {% set total = 0 %}
         {% set totalBought = 0 %}
@@ -59,7 +64,10 @@
             <p>Aucun article</p>
         {% endif %}
 
-        <a id="openModal" class="btn">Ajouter un article</a>
+        <div class="details-actions">
+            <a id="openModal" class="btn">Ajouter un article</a>
+            <a href="{{ path('app_mes_listes') }}" class="btn btn-secondary">Voir mes listes</a>
+        </div>
     </main>
 
     <div id="modalAddItem" class="modal-overlay">
