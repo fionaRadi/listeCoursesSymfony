@@ -45,8 +45,10 @@ final class ShopController extends AbstractController
     #[Route('/{id}', name: 'app_shop_show', methods: ['GET'])]
     public function show(Shop $shop): Response
     {
+        $items = $shop->getItems();
         return $this->render('shop/show.html.twig', [
             'shop' => $shop,
+            'items' => $items,
         ]);
     }
 

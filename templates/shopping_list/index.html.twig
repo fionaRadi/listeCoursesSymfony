@@ -101,13 +101,13 @@
                             <h3>{{ list.name }}</h3>
 
                             {# Afficher les 2 premiers articles #}
-                            {% set itemsArray = list.items|slice(0, 2) %}
+                            {% set itemsArray = list.items|slice(0, 3) %}
                             {% if itemsArray is not empty %}
                                 <div class="list-preview">
                                     {% for listItem in itemsArray %}
                                         <div class="preview-item">
                                             <span class="preview-name">{{ listItem.item.name }}</span>
-                                            <span class="preview-qty">x{{ listItem.quantity }}</span>
+{#                                            <span class="preview-qty">x{{ listItem.quantity }}</span>#}
                                         </div>
                                     {% endfor %}
                                     {% if list.items|length > 2 %}

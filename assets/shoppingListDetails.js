@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.style.display = 'flex';
     }
 
-    function closeModal() {
+    function closeModal()
+    {
         modal.style.display = 'none';
     }
 

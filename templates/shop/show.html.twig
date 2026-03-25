@@ -5,20 +5,30 @@
 {% block title %}Shop{% endblock %}
 
 {% block body %}
-    <h1>Magasins</h1>
+    <main>
+        <h1>{{ shop.name }}</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Identifiant</th>
-                <td>{{ shop.id }}</td>
-            </tr>
-            <tr>
-                <th>Nom</th>
-                <td>{{ shop.name }}</td>
-            </tr>
-        </tbody>
-    </table>
+        <h2>Articles disponibles</h2>
+
+        {% if items is not empty %}
+            <ul>
+                {% for item in items %}
+                    <li>
+                        {{ item.name }}
+                        {% if item.price %}
+                            - {{ item.price|number_format(2, ',', ' ') }} €
+                        {% endif %}
+                        {% if item.type %}
+                            - {{ item.type.name }}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Aucun article disponible dans ce magasin.</p>
+        {% endif %}
+
+    </main>
 
     <a href="{{ path('app_shop_index') }}">Retourner à la liste</a>
 
