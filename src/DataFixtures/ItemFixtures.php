@@ -24,16 +24,16 @@ class ItemFixtures extends Fixture implements DependentFixtureInterface
         }
 
         $itemsData = [
-            ['Pomme', 1.20],
-            ['Banane', 1.10],
-            ['Lait', 1.50],
-            ['Pain', 2.00],
-            ['Fromage', 3.50],
-            ['Poulet', 7.90],
-            ['Riz', 2.20],
-            ['Pâtes', 1.80],
-            ['Tomate', 2.50],
-            ['Carotte', 1.30],
+            ['Pomme', 1.20, "pomme.png"],
+            ['Banane', 1.10, "banane.png"],
+            ['Lait', 1.50, "lait.png"],
+            ['Pain', 2.00, "pain.png"],
+            ['Fromage', 3.50, "fromage.png"],
+            ['Poulet', 7.90, "poulet.png"],
+            ['Riz', 2.20, "riz.png"],
+            ['Pâtes', 1.80, "pates.png"],
+            ['Tomate', 2.50, "tomate.png"],
+            ['Carotte', 1.30, "carotte"],
         ];
 
         foreach ($itemsData as $data) {
@@ -41,7 +41,7 @@ class ItemFixtures extends Fixture implements DependentFixtureInterface
 
             $item->setName($data[0]);
             $item->setPrice($data[1]);
-            $item->setImagePath(null);
+            $item->setImagePath($data[2]);
 
             $item->setType($types[array_rand($types)]);
 
