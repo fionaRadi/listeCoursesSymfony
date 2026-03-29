@@ -55,7 +55,7 @@
                     </span>
                         <form method="POST" action="{{ path('app_shopping_list_item_delete', {'listId': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listItem.id) }}">
-                            <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cet article ?')">🗑️</button>
+                            <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cet article ?')">{{ ux_icon('mdi:trash') }}</button>
                         </form>
                     </li>
                 {% endfor %}
@@ -97,7 +97,7 @@
                     <div id="items-list">
                         {% for item in items %}
                             <label
-                                class="item-card"
+                                class="item-card item-label"
                                 data-type-id="{{ item.type ? item.type.id : '' }}"
                                 data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
                             >

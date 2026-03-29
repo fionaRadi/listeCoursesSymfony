@@ -10,7 +10,9 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted('ROLE_ADMIN')]
 #[Route('/shop')]
 final class ShopController extends AbstractController
 {
@@ -45,8 +47,10 @@ final class ShopController extends AbstractController
     #[Route('/{id}', name: 'app_shop_show', methods: ['GET'])]
     public function show(Shop $shop): Response
     {
+        $items = $shop->getItems();
         return $this->render('shop/show.html.twig', [
             'shop' => $shop,
+            'items' => $items,
         ]);
     }
 

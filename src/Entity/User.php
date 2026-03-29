@@ -39,9 +39,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 25, nullable: true)]
     private ?string $username = null;
 
-    #[ORM\Column]
-    private ?bool $is_admin = false;
-
     /**
      * @var Collection<int, ShoppingList>
      */
@@ -88,10 +85,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $roles = $this->roles;
         // guarantee every user at least has ROLE_USER
         $roles[] = 'ROLE_USER';
-
-        if ($this->is_admin) {
-            $roles[] = 'ROLE_ADMIN';
-        }
 
         return array_unique($roles);
     }
@@ -146,18 +139,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setUsername(?string $username): static
     {
         $this->username = $username;
-
-        return $this;
-    }
-
-    public function isAdmin(): ?bool
-    {
-        return $this->is_admin;
-    }
-
-    public function setIsAdmin(bool $is_admin): static
-    {
-        $this->is_admin = $is_admin;
 
         return $this;
     }

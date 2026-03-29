@@ -1,6 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}ItemType{% endblock %}
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
+
+{% block title %}CRUD - Type d'article{% endblock %}
 
 {% block body %}
     <h1>ItemType</h1>
@@ -12,15 +16,15 @@
                 <td>{{ item_type.id }}</td>
             </tr>
             <tr>
-                <th>Name</th>
+                <th>Nom</th>
                 <td>{{ item_type.name }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_item_type_index') }}">back to list</a>
+    <a href="{{ path('app_item_type_index') }}">Retour à la liste</a>
 
-    <a href="{{ path('app_item_type_edit', {'id': item_type.id}) }}">edit</a>
+    <a href="{{ path('app_item_type_edit', {'id': item_type.id}) }}">Modifier</a>
 
     {{ include('item_type/_delete_form.html.twig') }}
 {% endblock %}

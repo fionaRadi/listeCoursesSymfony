@@ -18,16 +18,20 @@
     <body>
         <header class="main-header">
             <a href="{% if app.user %}{{ path('app_mes_listes') }}{% else %}{{ path('home') }}{% endif %}" id="logo-link">
-            
+
                 <div class="main-logo">
-                    <div class="main-logo-icon">{# {{ ux_icon('material-symbols:shopping-cart') }} #}</div>
+                    <div class="main-logo-icon">{{ ux_icon('material-symbols:shopping-cart') }} </div>
                     <span class="main-logo-text">CoursesMalin</span>
                 </div>
             </a>
- 
+
             <nav class="main-nav">
                 {% if app.user %}
-                    <span>{{ app.user.getUserIdentifier() }}</span>
+                    {% if app.request.get('_route') == 'app_register_completion' %}
+                        <span>{{ app.user.getUserIdentifier() }}</span>
+                    {% else %}
+                        <span>{{ app.user.username }}</span>
+                    {% endif %}
                     {% if is_granted('ROLE_ADMIN') %}
                         <a href="{{ path('crud') }}" class="main-link">CRUD</a>
                     {% endif %}
