@@ -34,7 +34,7 @@ final class ItemController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Gestion de l'image
+
             $imageFile = $form->get('image')->getData();
             if ($imageFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
@@ -47,7 +47,6 @@ final class ItemController extends AbstractController
                         $newFilename
                     );
                 } catch (FileException $e) {
-                    // Ici tu peux gérer l'erreur si besoin
                 }
 
                 $item->setImagePath($newFilename);
@@ -74,22 +73,37 @@ final class ItemController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_item_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Item $item, EntityManagerInterface $entityManager): Response
-    {
-        $form = $this->createForm(ItemFormType::class, $item);
-        $form->handleRequest($request);
+public function edit(Request $request, Item $item, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
+{
+    $form = $this->createForm(ItemFormType::class, $item);
+    $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+    if ($form->isSubmitted() && $form->isValid()) {
 
-            return $this->redirectToRoute('app_item_index', [], Response::HTTP_SEE_OTHER);
+        $imageFile = $form->get('image')->getData();
+        if ($imageFile) {
+            $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
+            $safeFilename = $slugger->slug($originalFilename);
+            $newFilename = $safeFilename.'-'.uniqid().'.'.$imageFile->guessExtension();
+            try {
+                $imageFile->move(
+                    $this->getParameter('images_directory'),
+                    $newFilename
+                );
+            } catch (FileException $e) {
+            }
+
+            $item->setImagePath($newFilename);
         }
+        $entityManager->flush();
 
-        return $this->render('item/edit.html.twig', [
-            'item' => $item,
-            'form' => $form,
-        ]);
+        return $this->redirectToRoute('app_item_index', [], Response::HTTP_SEE_OTHER);
     }
+    return $this->render('item/edit.html.twig', [
+        'item' => $item,
+        'form' => $form->createView(),
+    ]);
+}
 
     #[Route('/{id}', name: 'app_item_delete', methods: ['POST'])]
     public function delete(Request $request, Item $item, EntityManagerInterface $entityManager): Response
