@@ -39,54 +39,20 @@
                     {% if stats.most_expensive_item %}
                         <p class="stat-item">{{ stats.most_expensive_item.name }}</p>
                         <p class="stat-price">{{ stats.most_expensive_item.price|number_format(2, ',', ' ') }} €</p>
-                    {% else %}<p>Aucun article</p>{% endif %}
+                    {% else %}
+                        <p>Aucun article</p>
+                    {% endif %}
                 </div>
                 <div class="stat-card">
                     <h3>Article le moins cher</h3>
                     {% if stats.cheapest_item %}
                         <p class="stat-item">{{ stats.cheapest_item.name }}</p>
                         <p class="stat-price">{{ stats.cheapest_item.price|number_format(2, ',', ' ') }} €</p>
-                    {% else %}<p>Aucun article</p>{% endif %}
+                    {% else %}
+                        <p>Aucun article</p>
+                    {% endif %}
                 </div>
             </div>
-
-                <button type="submit" class="btn">+ Créer une liste</button>
-            </form>
-
-            {% if lists is not empty %}
-                <div class="lists-grid">
-                    {% for list in lists %}
-                        <div class="list-card">
-                            <h3>{{ list.name }}</h3>
-
-                            {% if list.owner and list.owner != app.user %}
-                                <p class="list-owner">
-                                    Partagée par {{ list.owner.username }}
-                                </p>
-                            {% endif %}
-
-                            {# Afficher les 2 premiers articles #}
-                            {% set itemsArray = list.items|slice(0, 3) %}
-                            {% if itemsArray is not empty %}
-                                <div class="list-preview">
-                                    {% for listItem in itemsArray %}
-                                        <div class="preview-item">
-                                            <span class="preview-name">{{ listItem.item.name }}</span>
-{#                                            <span class="preview-qty">x{{ listItem.quantity }}</span>#}
-                                        </div>
-                                    {% endfor %}
-                                    {% if list.items|length > 2 %}
-                                        <div class="preview-more">+ {{ list.items|length - 2 }} autres articles</div>
-                                    {% endif %}
-                                </div>
-                                <div class="progress-bar">
-                                    <div class="progress" style="width: {{ percentage }}%; background-color: {{ getColorForType(type) }}"></div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endif %}
         </div>
     {% else %}
         <div class="stats-section">
@@ -137,6 +103,12 @@
                     <div class="list-card">
                         <h3>{{ list.name }}</h3>
 
+                        {% if list.owner and list.owner != app.user %}
+                            <p class="list-owner">
+                                Partagée par {{ list.owner.username }}
+                            </p>
+                        {% endif %}
+
                         {# Aperçu des 3 premiers articles #}
                         {% set itemsArray = list.items|slice(0, 3) %}
                         {% if itemsArray is not empty %}
@@ -168,7 +140,7 @@
                             <a href="{{ path('app_shopping_list_details', {'id': list.id}) }}" class="btn-small">Voir</a>
                             <form method="POST" action="{{ path('app_shopping_list_delete', {'id': list.id}) }}" style="display:inline">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ list.id) }}">
-                                <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">{# {{ ux_icon('mdi:trash') }} #}</button>
+                                <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">{{ ux_icon('tabler:trash-filled') }}</button>
                             </form>
                         </div>
                     </div>
