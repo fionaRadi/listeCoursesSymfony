@@ -9,7 +9,12 @@
 {% block body %}
     <h1>Ajouter un type d'article</h1>
 
-    {{ include('item_type/_form.html.twig') }}
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}
 
-    <a href="{{ path('app_item_type_index') }}">Retour à la liste</a>
+        <div class="actions">
+            <a href="{{ path('app_item_type_index') }}">Retour à la liste</a>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+    {{ form_end(form) }}
 {% endblock %}

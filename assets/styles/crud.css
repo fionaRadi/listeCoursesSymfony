@@ -203,3 +203,9 @@ p{
 .btn-delete:hover {
     background-color: #d32f2f;
 }
+
+#items-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

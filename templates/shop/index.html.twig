@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
+
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('crud') }}
 {% endblock %}
-{% block title %}Shop index{% endblock %}
+
+{% block title %}CRUD - Magasin{% endblock %}
 
 {% block body %}
-    <h1>BDD Magasins</h1>
+    <h1>CRUD - Magasin</h1>
 
     <table class="table">
         <thead>
@@ -33,6 +35,8 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_shop_new') }}">Ajouter un nouveau magasin</a>
-    <a href="{{ path('crud') }}">Retour</a>
+    <div class="actions">
+        <a href="{{ path('crud') }}">Retour</a>
+        <a href="{{ path('app_shop_new') }}">Ajouter un nouveau magasin</a>
+    </div>
 {% endblock %}

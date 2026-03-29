@@ -15,9 +15,10 @@
         {{ form_row(form.price) }}
         {{ form_row(form.shops) }}
 
-        <button type="submit" class="btn btn-primary">Ajouter</button>
+        <div class="actions">
+            <a href="{{ path('app_item_index') }}">Retour à la liste</a>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
         {{ form_end(form) }}
-
-        <a href="{{ path('app_item_index') }}">Retour à la liste</a>
     </div>
 {% endblock %}

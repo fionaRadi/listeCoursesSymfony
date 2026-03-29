@@ -7,7 +7,15 @@
 {% block body %}
     <h1>Ajouter un nouvel utilisateur</h1>
 
-    {{ include('user/_form.html.twig') }}
+    {{ form_start(form) }}
+        {{ form_row(form.email) }}
+        {{ form_row(form.password) }}
+        {{ form_row(form.username) }}
+        {{ form_row(form.shoppingLists) }}
 
-    <a href="{{ path('app_user_index') }}">Retourner à la liste</a>
+        <div class="actions">
+            <a href="{{ path('app_item_index') }}">Retour à la liste</a>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+    {{ form_end(form) }}
 {% endblock %}
