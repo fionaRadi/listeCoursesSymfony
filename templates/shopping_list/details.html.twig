@@ -85,7 +85,7 @@
         </div>
     </main>
 
-    <div id="modalAddItem" class="modal-overlay">
+    <div id="modalAddItem" class="modal-overlay modal-add">
         <form method="POST">
             <div class="modal-card">
                 <div class="modal-header">
@@ -161,7 +161,7 @@
         </form>
     </div>
 
-    <div id="share-modal" class="modal-overlay">
+    <div id="share-modal" class="modal-overlay modal-share">
         <form method="POST" action="{{ path('app_shopping_list_share', {'id': list.id}) }}">
             <div class="modal-card">
                 <div class="modal-header">
