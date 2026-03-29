@@ -16,6 +16,17 @@ class ItemRepository extends ServiceEntityRepository
         parent::__construct($registry, Item::class);
     }
 
+    public function findItemsFromSelectedLists(array $listIds): array
+    {
+        return $this->createQueryBuilder('i')
+            ->innerJoin('App\Entity\ShoppingListItem', 'sli', 'WITH', 'sli.item = i')
+            ->where('sli.shoppingList IN (:listIds)')
+            ->andWhere('sli.bought = 0')
+            ->setParameter('listIds', $listIds)
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Item[] Returns an array of Item objects
     //     */

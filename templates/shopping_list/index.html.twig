@@ -91,6 +91,17 @@
 
             <form method="POST" class="create-list-form">
                 <input type="text" name="name" placeholder="Nom de la nouvelle liste" required>
+
+                <div class="select-lists">
+                    <p>Reprendre les articles non achetés de :</p>
+                    {% for list in lists %}
+                        <label>
+                            <input type="checkbox" name="selected_lists[]" value="{{ list.id }}">
+                            {{ list.name }}
+                        </label>
+                    {% endfor %}
+                </div>
+
                 <button type="submit" class="btn">+ Créer une liste</button>
             </form>
 
@@ -136,7 +147,7 @@
                                 <a href="{{ path('app_shopping_list_details', {'id': list.id}) }}" class="btn-small">Voir</a>
                                 <form method="POST" action="{{ path('app_shopping_list_delete', {'id': list.id}) }}" style="display: inline;">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ list.id) }}">
-                                    <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">{{ ux_icon('mdi:trash') }}</button>
+                                    <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cette liste ?')">{# {{ ux_icon('mdi:trash') }} #}</button>
                                 </form>
                             </div>
                         </div>
