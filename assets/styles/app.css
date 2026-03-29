@@ -79,10 +79,11 @@ body {
 
 /* Buttons */
 .main-btn {
-   text-decoration:none;
+    text-decoration:none;
     padding:14px 28px;
     border-radius:12px;
     font-weight:600;
+    cursor: pointer;
 }
 
 .main-btn-primary {

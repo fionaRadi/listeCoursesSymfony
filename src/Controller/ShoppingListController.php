@@ -13,6 +13,8 @@ use App\Repository\ItemTypeRepository;
 use App\Repository\ShopRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
+use App\Repository\UserRepository;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 final class ShoppingListController extends AbstractController
 {
@@ -32,6 +34,7 @@ final class ShoppingListController extends AbstractController
             if ($name) {
                 $list = new ShoppingList();
                 $list->setName($name);
+                $list->setOwner($user);
                 $list->addUser($user);
 
                 $entityManager->persist($list);
@@ -89,6 +92,14 @@ final class ShoppingListController extends AbstractController
     #[Route('/mes-listes/{id}', name: 'app_shopping_list_details', methods: ['GET', 'POST'])]
     public function details(ShoppingList $shoppingList, ItemRepository $itemRepository, ItemTypeRepository $typeRepository,
     ShopRepository $shopRepository, EntityManagerInterface $entityManager, Request $request): Response {
+        $user = $this->getUser();
+
+        if (
+            $shoppingList->getOwner() !== $user &&
+            !$shoppingList->getUsers()->contains($user)
+        ) {
+            throw $this->createAccessDeniedException();
+        }
 
         $items = $itemRepository->findAll();
         $itemTypes = $typeRepository->findAll();
@@ -139,7 +150,7 @@ final class ShoppingListController extends AbstractController
     public function delete(ShoppingList $shoppingList, EntityManagerInterface $entityManager): Response {
         $user = $this->getUser();
 
-        if (!$shoppingList->getUsers()->contains($user)) {
+        if ($shoppingList->getOwner() !== $user) {
             throw $this->createAccessDeniedException();
         }
 
@@ -155,7 +166,10 @@ final class ShoppingListController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$shoppingList->getUsers()->contains($user)) {
+        if (
+            $shoppingList->getOwner() !== $user &&
+            !$shoppingList->getUsers()->contains($user)
+        ) {
             throw $this->createAccessDeniedException();
         }
 
@@ -175,7 +189,10 @@ final class ShoppingListController extends AbstractController
         $user = $this->getUser();
         $shoppingList = $entityManager->getRepository(ShoppingList::class)->find($listId);
 
-        if (!$shoppingList->getUsers()->contains($user)) {
+        if (
+            $shoppingList->getOwner() !== $user &&
+            !$shoppingList->getUsers()->contains($user)
+        ) {
             throw $this->createAccessDeniedException();
         }
 
@@ -187,5 +204,60 @@ final class ShoppingListController extends AbstractController
         }
 
         return $this->redirectToRoute('app_shopping_list_details', ['id' => $listId]);
+    }
+
+    #[Route('/mes-listes/{id}/share', name: 'app_shopping_list_share', methods: ['POST'])]
+    public function share(
+        ShoppingList $shoppingList,
+        Request $request,
+        UserRepository $userRepository,
+        EntityManagerInterface $entityManager
+    ): Response {
+
+        $currentUser = $this->getUser();
+
+        if ($shoppingList->getOwner() !== $currentUser) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $username = $request->request->get('username');
+
+        if (!$username) {
+            $this->addFlash('error', 'Nom utilisateur requis');
+            return $this->redirectToRoute('app_shopping_list_details', [
+                'id' => $shoppingList->getId()
+            ]);
+        }
+
+        $user = $userRepository->createQueryBuilder('u')
+            ->where('u.username = :username OR u.email = :username')
+            ->setParameter('username', $username)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        if (!$user) {
+            $this->addFlash('error', 'Utilisateur introuvable');
+            return $this->redirectToRoute('app_shopping_list_details', [
+                'id' => $shoppingList->getId()
+            ]);
+        }
+
+        if ($user === $currentUser) {
+            $this->addFlash('error', 'Tu ne peux pas te partager la liste');
+            return $this->redirectToRoute('app_shopping_list_details', [
+                'id' => $shoppingList->getId()
+            ]);
+        }
+
+        if (!$shoppingList->getUsers()->contains($user)) {
+            $shoppingList->addUser($user);
+            $entityManager->flush();
+        }
+
+        $this->addFlash('success', 'Liste partagée avec succès');
+
+        return $this->redirectToRoute('app_shopping_list_details', [
+            'id' => $shoppingList->getId()
+        ]);
     }
 }

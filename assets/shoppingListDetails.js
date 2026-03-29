@@ -5,30 +5,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const cancelBtn = document.getElementById('btn-cancel-item');
     const modal = document.getElementById('modalAddItem');
 
-    function openModal() {
+    function openModal(modal) {
         modal.style.display = 'flex';
     }
 
-    function closeModal() {
+    function closeModal(modal) {
         modal.style.display = 'none';
     }
 
     if (openBtn && modal) {
         openBtn.addEventListener('click', () => {
-            openModal();
+            openModal(modal);
         });
     }
 
     if (modal) {
         modal.addEventListener('click', (e) => {
             if (e.target === modal) {
-                closeModal();
+                closeModal(modal);
             }
         });
 
         if (cancelBtn) {
             cancelBtn.addEventListener('click', (e) => {
-                closeModal();
+                closeModal(modal);
             });
         }
     }
@@ -73,4 +73,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterType.addEventListener('change', applyFilters);
     filterShop.addEventListener('change', applyFilters);
+
+    // Gestion du partage de liste
+    const shareBtn = document.querySelector("#share-btn");
+    const shareModal = document.querySelector("#share-modal");
+
+    shareBtn.addEventListener("click", () => {
+        openModal(shareModal);
+    });
+
+    shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) {
+            closeModal(shareModal);
+        }
+    });
+
+    const usernameInput = document.querySelector("#username-input");
+    const suggestionsBox = document.querySelector("#suggestions");
+
+    let timeout = null;
+
+    usernameInput.addEventListener("input", () => {
+        clearTimeout(timeout);
+
+        const query = usernameInput.value.trim();
+
+        if (query.length < 2) {
+            suggestionsBox.innerHTML = "";
+            return;
+        }
+
+        timeout = setTimeout(() => {
+            fetch(`/user/search?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(users => {
+                    console.log("RESULTS:", users);
+                    suggestionsBox.innerHTML = "";
+
+                    users.forEach(user => {
+                        const div = document.createElement("div");
+                        div.classList.add("suggestion-item");
+                        div.textContent = user.username ?? user.email;
+
+                        div.addEventListener("click", () => {
+                            usernameInput.value = user.username ?? user.email;
+                            suggestionsBox.innerHTML = "";
+                        });
+
+                        suggestionsBox.appendChild(div);
+                    });
+                });
+        }, 300);
+    });
 });

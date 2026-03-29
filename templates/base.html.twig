@@ -35,7 +35,7 @@
                     {% if is_granted('ROLE_ADMIN') %}
                         <a href="{{ path('crud') }}" class="main-link">CRUD</a>
                     {% endif %}
-                    <a href="logout" class="main-link-accent">Se déconnecter</a>
+                    <a href="/logout" class="main-link-accent">Se déconnecter</a>
                 {% else %}
                     <a href="/login" class="main-link">Connexion</a>
                     <a href="/register" class="main-btn main-btn-primary">
