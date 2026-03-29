@@ -2,10 +2,10 @@
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('crud') }}
 {% endblock %}
-{% block title %}User{% endblock %}
+{% block title %}CRUD - Utilisateur - Consultation{% endblock %}
 
 {% block body %}
-    <h1>Utilisateur</h1>
+    <h1>CRUD - Utilisateur - Consultation</h1>
 
     <table class="table">
         <tbody>
@@ -18,20 +18,16 @@
                 <td>{{ user.email }}</td>
             </tr>
             <tr>
-                <th>Roles</th>
+                <th>Rôles</th>
                 <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
             </tr>
             <tr>
-                <th>MDP</th>
+                <th>Mot de passe</th>
                 <td>{{ user.password }}</td>
             </tr>
             <tr>
                 <th>Nom d'utilisateur</th>
                 <td>{{ user.username }}</td>
-            </tr>
-            <tr>
-                <th>Status</th>
-                <td>{{ user.isAdmin ? 'Yes' : 'No' }}</td>
             </tr>
         </tbody>
     </table>

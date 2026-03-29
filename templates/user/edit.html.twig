@@ -2,12 +2,12 @@
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('crud') }}
 {% endblock %}
-{% block title %}Edit User{% endblock %}
+{% block title %}CRUD - Utilisateur - Modification{% endblock %}
 
 {% block body %}
-    <h1>Modifier Utilisateurs</h1>
+    <h1>Modifier l'utilisateur</h1>
 
-    {{ include('user/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('user/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
 
     <a href="{{ path('app_user_index') }}">Retourner à la liste</a>
 
