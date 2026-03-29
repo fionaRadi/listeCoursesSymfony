@@ -12,10 +12,13 @@ class ItemTypeFixtures extends Fixture
     {
         $types = ['Alimentaire', 'Boisson', 'Légume', 'Fruit', 'Viande', 'Poisson', 'Épicerie', 'Ménager', 'Électroménager'];
 
-        foreach ($types as $typeName) {
+        foreach ($types as $index => $typeName) {
             $type = new ItemType();
             $type->setName($typeName);
+
             $manager->persist($type);
+
+            $this->addReference('item_type_' . $index, $type);
         }
 
         $manager->flush();

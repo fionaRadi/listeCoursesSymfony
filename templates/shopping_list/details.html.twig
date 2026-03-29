@@ -12,11 +12,26 @@
 
 {% block body %}
     <main>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert {{ label }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
         <div class="details-header">
-            <a href="{{ path('app_mes_listes') }}" class="btn-back">
-                ← Retour à mes listes
-            </a>
-            <h1>{{ list.name }}</h1>
+            <div id="details-header-actions">
+                <a href="{{ path('app_mes_listes') }}" class="btn-back">
+                    ← Retour à mes listes
+                </a>
+                <button id="share-btn">{{ ux_icon('material-symbols:share') }}</button>
+            </div>
+            <div id="details-header-infos">
+                <h1>{{ list.name }}</h1>
+                {% if list.owner and list.owner != app.user %}
+                <p class="list-owner">
+                    Liste partagée par <strong>{{ list.owner.username ?? list.owner.email }}</strong>
+                </p>
+            </div>
+        {% endif %}
         </div>
 
         {% set total = 0 %}
@@ -41,18 +56,21 @@
             <h2>Articles</h2>
             <ul>
                 {% for listItem in list.items %}
-                    <li class="list-item-row">
-                    <span class="item-name">
-                        {{ listItem.item.name }} (x{{ listItem.quantity }})
-                    </span>
+                    <li class="list-item-row {% if listItem.bought %}item-bought{% endif %}">
+                        <span class="item-name">
+                            {{ listItem.item.name }} (x{{ listItem.quantity }})
+                        </span>
+
                         <span class="item-price">
-                        {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
-                    </span>
+                            {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
+                        </span>
+
                         <span>
-                        <form method="POST" action="{{ path('app_shopping_list_item_toggle', {'id': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
-                            <input type="checkbox" name="bought" {% if listItem.bought %}checked{% endif %} onchange="this.form.submit()">
-                        </form>
-                    </span>
+                            <form method="POST" action="{{ path('app_shopping_list_item_toggle', {'id': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
+                                <input type="checkbox" name="bought" {% if listItem.bought %}checked{% endif %} onchange="this.form.submit()">
+                            </form>
+                        </span>
+                        
                         <form method="POST" action="{{ path('app_shopping_list_item_delete', {'listId': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listItem.id) }}">
                             <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cet article ?')">{# {{ ux_icon('mdi:trash') }} #}</button>
@@ -70,7 +88,7 @@
         </div>
     </main>
 
-    <div id="modalAddItem" class="modal-overlay">
+    <div id="modalAddItem" class="modal-overlay modal-add">
         <form method="POST">
             <div class="modal-card">
                 <div class="modal-header">
@@ -102,6 +120,15 @@
                                 data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
                             >
                                 <input type="radio" name="item_id" value="{{ item.id }}" required>
+
+                                {% if item.imagePath %}
+                                    <img 
+                                        src="{{ asset('uploads/images/' ~ item.imagePath) }}" 
+                                        alt="{{ item.name }}" 
+                                        class="item-image"
+                                    >
+                                {% endif %}
+
                                 <div class="item-content">
                                     {{ item.name }}
                                     {% if item.price %}
@@ -136,4 +163,25 @@
             </div>
         </form>
     </div>
+
+    <div id="share-modal" class="modal-overlay modal-share">
+        <form method="POST" action="{{ path('app_shopping_list_share', {'id': list.id}) }}">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 class="modal-title">Partager la liste</h2>
+                </div>
+
+                <div class="modal-body">
+                    <label>Nom de l'utilisateur</label>
+                    <div class="autocomplete-wrapper">
+                        <input type="text" name="username" id="username-input" autocomplete="off">
+                        <div id="suggestions"></div>
+                    </div>
+                </div>
+
+                <button>Partager</button>
+            </div>
+        </form>
+    </div>
+
 {% endblock %}

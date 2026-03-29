@@ -50,17 +50,34 @@
                 </div>
             </div>
 
-            {% if stats.spending_by_type is not empty %}
-                <div class="stat-card full-width">
-                    <h3>Répartition par type d'article</h3>
-                    <div class="type-breakdown">
-                        {% for type, amount in stats.spending_by_type %}
-                            {% set percentage = (amount / stats.total_spent * 100) %}
-                            <div class="type-item">
-                                <div class="type-label">
-                                    <span class="type-name">{{ type }}</span>
-                                    <span class="type-amount">{{ amount|number_format(2, ',', ' ') }} €</span>
-                                    <span class="type-percentage">{{ percentage|number_format(1, ',', ' ') }}%</span>
+                <button type="submit" class="btn">+ Créer une liste</button>
+            </form>
+
+            {% if lists is not empty %}
+                <div class="lists-grid">
+                    {% for list in lists %}
+                        <div class="list-card">
+                            <h3>{{ list.name }}</h3>
+
+                            {% if list.owner and list.owner != app.user %}
+                                <p class="list-owner">
+                                    Partagée par {{ list.owner.username }}
+                                </p>
+                            {% endif %}
+
+                            {# Afficher les 2 premiers articles #}
+                            {% set itemsArray = list.items|slice(0, 3) %}
+                            {% if itemsArray is not empty %}
+                                <div class="list-preview">
+                                    {% for listItem in itemsArray %}
+                                        <div class="preview-item">
+                                            <span class="preview-name">{{ listItem.item.name }}</span>
+{#                                            <span class="preview-qty">x{{ listItem.quantity }}</span>#}
+                                        </div>
+                                    {% endfor %}
+                                    {% if list.items|length > 2 %}
+                                        <div class="preview-more">+ {{ list.items|length - 2 }} autres articles</div>
+                                    {% endif %}
                                 </div>
                                 <div class="progress-bar">
                                     <div class="progress" style="width: {{ percentage }}%; background-color: {{ getColorForType(type) }}"></div>

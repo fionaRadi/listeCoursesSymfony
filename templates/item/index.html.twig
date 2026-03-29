@@ -5,10 +5,10 @@
 {% endblock %}
 
 
-{% block title %}Item index{% endblock %}
+{% block title %}CRUD - Article{% endblock %}
 
 {% block body %}
-    <h1>BDD Articles</h1>
+    <h1>CRUD - Article</h1>
     <table class="table">
         {% if items %}
             <thead>
@@ -43,6 +43,8 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_item_new') }}">Ajouter un nouvel article</a>
-    <a href="{{ path('crud') }}">Retour</a>
+    <div class="actions">
+        <a href="{{ path('crud') }}">Retour</a>
+        <a href="{{ path('app_item_new') }}">Ajouter un nouvel article</a>
+    </div>
 {% endblock %}

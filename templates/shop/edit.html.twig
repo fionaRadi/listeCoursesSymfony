@@ -1,15 +1,22 @@
 {% extends 'base.html.twig' %}
+
 {% block extra_stylesheets %}
     {{ encore_entry_link_tags('crud') }}
 {% endblock %}
-{% block title %}Modifications Magasins{% endblock %}
+
+{% block title %}CRUD - Magasin - Modification{% endblock %}
 
 {% block body %}
-    <h1>Modifier les magasins</h1>
+    <h1>Modifier le magasin</h1>
 
-    {{ include('shop/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <div class="actions">
+            <a href="{{ path('app_shop_index') }}">Retourner à la liste</a>
 
-    <a href="{{ path('app_shop_index') }}">Retourner à la liste</a>
+            <button>Mettre à jour</button>
 
-    {{ include('shop/_delete_form.html.twig') }}
+            {{ include('shop/_delete_form.html.twig') }}
+        </div>
+    {{ form_end(form) }}
 {% endblock %}

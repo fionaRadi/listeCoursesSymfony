@@ -23,14 +23,14 @@ class ShopFixtures extends Fixture
             'Grand Frais'
         ];
 
-        foreach ($shops as $shopName) {
+        foreach ($shops as $index => $shopName) {
             $shop = new Shop();
             $shop->setName($shopName);
             $manager->persist($shop);
+
+            $this->addReference('shop_' . $index, $shop);
         }
 
         $manager->flush();
-
-        echo "Magasins ajoutés avec succès !\n";
     }
 }
