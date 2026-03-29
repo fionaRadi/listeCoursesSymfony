@@ -27,6 +27,7 @@ final class ShoppingListController extends AbstractController
 
         if ($request->isMethod('POST')) {
             $name = $request->request->get('name');
+            $selectedListIds = $request->request->all('selected_lists');
 
             if ($name) {
                 $list = new ShoppingList();
@@ -34,10 +35,33 @@ final class ShoppingListController extends AbstractController
                 $list->addUser($user);
 
                 $entityManager->persist($list);
-                $entityManager->flush();
-            }
+                $entityManager->flush(); 
 
-            return $this->redirectToRoute('app_mes_listes');
+                if (!empty($selectedListIds)) {
+                    $qb = $entityManager->createQueryBuilder();
+                    $results = $entityManager->createQueryBuilder()
+                        ->select('sli')
+                        ->from('App\Entity\ShoppingListItem', 'sli')
+                        ->join('sli.ShoppingList', 'sl') 
+                        ->where('sl.id IN (:ids)')
+                        ->andWhere('sli.bought = 0')
+                        ->setParameter('ids', $selectedListIds)
+                        ->getQuery()
+                        ->getResult();
+
+                    foreach ($results as $oldItem) {
+                        $newItem = new ShoppingListItem();
+                        $newItem->setShoppingList($list);
+                        $newItem->setItem($oldItem->getItem());
+                        $newItem->setQuantity($oldItem->getQuantity());
+                        $newItem->setBought(false);
+
+                        $entityManager->persist($newItem);
+                    }
+                    $entityManager->flush();
+                }
+                return $this->redirectToRoute('app_mes_listes');
+            }
         }
 
         $lists = $shoppingListRepository->findByUser($user);

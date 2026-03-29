@@ -16,6 +16,7 @@ class ShoppingListItemRepository extends ServiceEntityRepository
         parent::__construct($registry, ShoppingListItem::class);
     }
 
+
     //    /**
     //     * @return ShoppingListItem[] Returns an array of ShoppingListItem objects
     //     */
