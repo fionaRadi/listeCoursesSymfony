@@ -32,7 +32,7 @@ final class ItemController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Gestion de l'image
+
             $imageFile = $form->get('image')->getData();
             if ($imageFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
@@ -45,7 +45,6 @@ final class ItemController extends AbstractController
                         $newFilename
                     );
                 } catch (FileException $e) {
-                    // Ici tu peux gérer l'erreur si besoin
                 }
 
                 $item->setImagePath($newFilename);
