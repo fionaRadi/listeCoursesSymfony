@@ -451,3 +451,13 @@ button:hover,
 .btn-delete:hover {
     background-color: var(--dark-dangerous);
 }
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
