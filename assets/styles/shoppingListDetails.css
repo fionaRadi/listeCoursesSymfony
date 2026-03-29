@@ -430,3 +430,24 @@ button:hover,
 .suggestion-item:last-child {
     border-bottom: none;
 }
+
+.item-bought .item-name {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.item-bought .item-price {
+    opacity: 0.5;
+}
+
+.item-bought {
+    background: #f0f0f0;
+}
+
+.btn-delete {
+    background-color: var(--dangerous);
+}
+
+.btn-delete:hover {
+    background-color: var(--dark-dangerous);
+}
