@@ -102,17 +102,27 @@ final class ShoppingListController extends AbstractController
                 $item = $itemRepository->find($itemId);
 
                 if ($item) {
-                    $shoppingListItem = new ShoppingListItem();
-                    $shoppingListItem->setShoppingList($shoppingList);
-                    $shoppingListItem->setItem($item);
-                    $shoppingListItem->setQuantity($quantity);
+                    $existingItem = $entityManager->getRepository(ShoppingListItem::class)
+                        ->findOneBy([
+                            'ShoppingList' => $shoppingList,
+                            'item' => $item
+                        ]);
 
-                    $entityManager->persist($shoppingListItem);
+                    if ($existingItem) {
+                        $existingItem->setQuantity($existingItem->getQuantity() + $quantity);
+                    
+                    } else {
+
+                        $shoppingListItem = new ShoppingListItem();
+                        $shoppingListItem->setShoppingList($shoppingList);
+                        $shoppingListItem->setItem($item);
+                        $shoppingListItem->setQuantity($quantity);
+                        $shoppingListItem->setBought(false);
+
+                        $entityManager->persist($shoppingListItem);
+                    }
+
                     $entityManager->flush();
-
-                    return $this->redirectToRoute('app_shopping_list_details', [
-                        'id' => $shoppingList->getId()
-                    ]);
                 }
             }
         }
