@@ -58,7 +58,7 @@ final class ShoppingListController extends AbstractController
             'lists' => $lists,
             'totalBudget' => $totalBudget,
             'totalSpent' => $totalSpent,
-            'stats' => $stats, // Ajoutez cette ligne
+            'stats' => $stats,
         ]);
     }
 

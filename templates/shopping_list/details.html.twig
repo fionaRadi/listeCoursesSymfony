@@ -102,6 +102,15 @@
                                 data-shop-ids="{% for shop in item.shops %}{{ shop.id }}{% if not loop.last %},{% endif %}{% endfor %}"
                             >
                                 <input type="radio" name="item_id" value="{{ item.id }}" required>
+
+                                {% if item.imagePath %}
+                                    <img 
+                                        src="{{ asset('uploads/images/' ~ item.imagePath) }}" 
+                                        alt="{{ item.name }}" 
+                                        class="item-image"
+                                    >
+                                {% endif %}
+
                                 <div class="item-content">
                                     {{ item.name }}
                                     {% if item.price %}
