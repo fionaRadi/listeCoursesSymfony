@@ -17,7 +17,7 @@ class Shop1Type extends AbstractType
             ->add('name')
             ->add('items', EntityType::class, [
                 'class' => Item::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
             ])
         ;

@@ -27,7 +27,7 @@ class ItemFormType extends AbstractType
 
             ->add('shops', EntityType::class, [
                 'class' => Shop::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
                 'required' => false,
                 'label' => 'Magasins'
