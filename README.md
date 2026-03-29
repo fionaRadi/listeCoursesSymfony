@@ -6,7 +6,7 @@
 2. ```composer install```
 3. ```npm install```
 4. Créer une base de données (exemple: liste2courses)
-5. Créer un fichier .env.local à la racine de projet et renseigner cette ligne en remplaçant les éléments correspondants ```DATABASE_URL="mysql://NOM_UTILISATEUR:@ADRESSE_BD/NOM_BD?serverVersion=VERSION_BD"```
+5. Créer un fichier .env.local à la racine du projet et renseigner la ligne suivante en remplaçant les éléments correspondants ```DATABASE_URL="mysql://NOM_UTILISATEUR:@ADRESSE_BD/NOM_BD?serverVersion=VERSION_BD"```
 6. ```php bin/console doctrine:migrations:diff```
 7. ```php bin/console doctrine:migrations:migrate```
 8. ```php bin/console doctrine:fixtures:load```
