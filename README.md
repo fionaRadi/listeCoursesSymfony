@@ -2,6 +2,11 @@
 
 ## Installation
 
+Les instructions suivantes vous permettront de mettre en place Liste2Courses.
+Des utilisateurs génériques seront créés par défaut. Ils seront de la forme : usern@example.com (avec n un nombre, exemple : user1@example.com) avec comme mot de passe "password".
+
+Un admin est également créé : minh@ad.fr avec comme mot de passe "Admin01*"
+
 1. Cloner le dépôt
 2. ```composer install```
 3. ```npm install```
