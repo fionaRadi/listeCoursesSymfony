@@ -1,11 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New ItemType{% endblock %}
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
+
+{% block title %}CRUD - Ajout type d'article{% endblock %}
 
 {% block body %}
-    <h1>Create new ItemType</h1>
+    <h1>Ajouter un type d'article</h1>
 
     {{ include('item_type/_form.html.twig') }}
 
-    <a href="{{ path('app_item_type_index') }}">back to list</a>
+    <a href="{{ path('app_item_type_index') }}">Retour à la liste</a>
 {% endblock %}

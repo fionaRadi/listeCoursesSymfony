@@ -126,12 +126,12 @@ a[href*="new"]:hover {
 }
 
 a[href*="edit"] {
-    background-color: #FFC107;
+    background-color: var(--secondary);
     color: white;
 }
 
 a[href*="edit"]:hover {
-    background-color: #e0a800;
+    background-color: var(--dark-secondary);
 }
 
 a[href*="delete"] {
