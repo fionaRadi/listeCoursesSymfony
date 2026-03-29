@@ -91,6 +91,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const usernameInput = document.querySelector("#username-input");
     const suggestionsBox = document.querySelector("#suggestions");
 
+    // Création du spinner
+    const spinnerWrapper = document.createElement("div");
+    spinnerWrapper.classList.add("suggestion-loading");
+    const spinner = document.createElement("div");
+    spinner.classList.add("suggestion-spinner");
+    spinnerWrapper.appendChild(spinner);
+
     let timeout = null;
 
     usernameInput.addEventListener("input", () => {
@@ -98,17 +105,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const query = usernameInput.value.trim();
 
-        if (query.length < 2) {
-            suggestionsBox.innerHTML = "";
-            return;
-        }
-
         timeout = setTimeout(() => {
+            suggestionsBox.innerHTML = "";
+            suggestionsBox.appendChild(spinnerWrapper);
+            suggestionsBox.style.display = 'block';
+
             fetch(`/user/search?q=${encodeURIComponent(query)}`)
                 .then(res => res.json())
                 .then(users => {
-                    console.log("RESULTS:", users);
+                    spinnerWrapper.remove();
                     suggestionsBox.innerHTML = "";
+
+                    if (users.length === 0) {
+                        suggestionsBox.style.display = 'none';
+                        return;
+                    }
 
                     users.forEach(user => {
                         const div = document.createElement("div");
@@ -118,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         div.addEventListener("click", () => {
                             usernameInput.value = user.username ?? user.email;
                             suggestionsBox.innerHTML = "";
+                            suggestionsBox.style.display = 'none';
                         });
 
                         suggestionsBox.appendChild(div);

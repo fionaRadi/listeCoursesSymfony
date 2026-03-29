@@ -32,7 +32,5 @@ class ShopFixtures extends Fixture
         }
 
         $manager->flush();
-
-        echo "Magasins ajoutés avec succès !\n";
     }
 }

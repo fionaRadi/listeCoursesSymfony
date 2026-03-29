@@ -210,7 +210,7 @@ button:hover,
 .modal-share .modal-card {
     width: 20vw;
     max-width: 900px;
-    height: 20vh;
+    height: 35vh;
 }
 
 .modal-share .modal-body, .modal-share input {
@@ -393,6 +393,25 @@ button:hover,
 
 .suggestion-item:last-child {
     border-bottom: none;
+}
+
+.suggestion-loading {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+}
+
+.suggestion-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #eee;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
 .item-bought .item-name {
