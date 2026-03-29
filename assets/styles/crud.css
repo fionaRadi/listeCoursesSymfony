@@ -50,6 +50,10 @@ form {
     border-radius: 5px;
 }
 
+form.delete-form {
+    display: inline-block;
+}
+
 form label {
     font-weight: bold;
     display: block;
@@ -167,4 +171,35 @@ a[href*="delete"]:hover {
 
 p{
     margin-bottom: 30px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.delete-form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+/* Bouton delete */
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f;
 }
