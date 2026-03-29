@@ -1,5 +1,7 @@
 {% extends 'base.html.twig' %}
-
+{% block extra_stylesheets %}
+    {{ encore_entry_link_tags('crud') }}
+{% endblock %}
 {% block title %}Nouvel article{% endblock %}
 
 {% block body %}
@@ -8,7 +10,7 @@
 
         {{ form_start(form) }}
         {{ form_row(form.name) }}
-        {{ form_row(form.image_path) }}
+        {{ form_row(form.image) }}
         {{ form_row(form.type) }}
         {{ form_row(form.price) }}
         {{ form_row(form.shops) }}
