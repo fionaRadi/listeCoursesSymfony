@@ -56,18 +56,21 @@
             <h2>Articles</h2>
             <ul>
                 {% for listItem in list.items %}
-                    <li class="list-item-row">
-                    <span class="item-name">
-                        {{ listItem.item.name }} (x{{ listItem.quantity }})
-                    </span>
+                    <li class="list-item-row {% if listItem.bought %}item-bought{% endif %}">
+                        <span class="item-name">
+                            {{ listItem.item.name }} (x{{ listItem.quantity }})
+                        </span>
+
                         <span class="item-price">
-                        {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
-                    </span>
+                            {{ (listItem.item.price * listItem.quantity)|number_format(2, '.', ' ') }} €
+                        </span>
+
                         <span>
-                        <form method="POST" action="{{ path('app_shopping_list_item_toggle', {'id': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
-                            <input type="checkbox" name="bought" {% if listItem.bought %}checked{% endif %} onchange="this.form.submit()">
-                        </form>
-                    </span>
+                            <form method="POST" action="{{ path('app_shopping_list_item_toggle', {'id': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
+                                <input type="checkbox" name="bought" {% if listItem.bought %}checked{% endif %} onchange="this.form.submit()">
+                            </form>
+                        </span>
+                        
                         <form method="POST" action="{{ path('app_shopping_list_item_delete', {'listId': list.id, 'itemId': listItem.id}) }}" style="display: inline;">
                             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ listItem.id) }}">
                             <button type="submit" class="btn-delete" onclick="return confirm('Supprimer cet article ?')">{{ ux_icon('mdi:trash') }}</button>
