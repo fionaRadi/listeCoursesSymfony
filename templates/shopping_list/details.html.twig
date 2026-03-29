@@ -12,11 +12,26 @@
 
 {% block body %}
     <main>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert {{ label }}">{{ message }}</div>
+            {% endfor %}
+        {% endfor %}
         <div class="details-header">
-            <a href="{{ path('app_mes_listes') }}" class="btn-back">
-                ← Retour à mes listes
-            </a>
-            <h1>{{ list.name }}</h1>
+            <div id="details-header-actions">
+                <a href="{{ path('app_mes_listes') }}" class="btn-back">
+                    ← Retour à mes listes
+                </a>
+                <button id="share-btn">{{ ux_icon('material-symbols:share') }}</button>
+            </div>
+            <div id="details-header-infos">
+                <h1>{{ list.name }}</h1>
+                {% if list.owner and list.owner != app.user %}
+                <p class="list-owner">
+                    Liste partagée par <strong>{{ list.owner.username ?? list.owner.email }}</strong>
+                </p>
+            </div>
+        {% endif %}
         </div>
 
         {% set total = 0 %}
@@ -145,4 +160,25 @@
             </div>
         </form>
     </div>
+
+    <div id="share-modal" class="modal-overlay">
+        <form method="POST" action="{{ path('app_shopping_list_share', {'id': list.id}) }}">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 class="modal-title">Partager la liste</h2>
+                </div>
+
+                <div class="modal-body">
+                    <label>Nom de l'utilisateur</label>
+                    <div class="autocomplete-wrapper">
+                        <input type="text" name="username" id="username-input" autocomplete="off">
+                        <div id="suggestions"></div>
+                    </div>
+                </div>
+
+                <button>Partager</button>
+            </div>
+        </form>
+    </div>
+
 {% endblock %}

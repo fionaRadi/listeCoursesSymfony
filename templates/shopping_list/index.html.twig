@@ -100,6 +100,12 @@
                         <div class="list-card">
                             <h3>{{ list.name }}</h3>
 
+                            {% if list.owner and list.owner != app.user %}
+                                <p class="list-owner">
+                                    Partagée par {{ list.owner.username }}
+                                </p>
+                            {% endif %}
+
                             {# Afficher les 2 premiers articles #}
                             {% set itemsArray = list.items|slice(0, 3) %}
                             {% if itemsArray is not empty %}
