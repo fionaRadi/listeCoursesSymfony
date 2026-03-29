@@ -15,8 +15,6 @@ class CrudController extends AbstractController
     public function index(): Response
     {
         return $this->render('crud/crud.html.twig');
-    }
-
-    
+    }    
 }
 
