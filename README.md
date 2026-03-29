@@ -8,10 +8,10 @@ Des utilisateurs génériques seront créés par défaut. Ils seront de la forme
 Un admin est également créé : minh@ad.fr avec comme mot de passe "Admin01*"
 
 1. Cloner le dépôt
-2. ```composer install```
-3. ```npm install```
-4. Créer une base de données (exemple: liste2courses)
-5. Créer un fichier .env.local à la racine du projet et renseigner la ligne suivante en remplaçant les éléments correspondants ```DATABASE_URL="mysql://NOM_UTILISATEUR:@ADRESSE_BD/NOM_BD?serverVersion=VERSION_BD"```
+2. Créer un fichier .env.local à la racine du projet et renseigner la ligne suivante en remplaçant les éléments correspondants ```DATABASE_URL="mysql://NOM_UTILISATEUR:@ADRESSE_BD/NOM_BD?serverVersion=VERSION_BD"```
+3. ```composer install```
+4. ```npm install```
+5. Créer une base de données (exemple: liste2courses)
 6. ```php bin/console doctrine:migrations:diff```
 7. ```php bin/console doctrine:migrations:migrate```
 8. ```php bin/console doctrine:fixtures:load```
